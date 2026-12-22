@@ -33,14 +33,15 @@ unmentioned, with or without the tools. A yes or no per run cannot see an improv
 | | baseline | reminder | full |
 |---|---:|---:|---:|
 | Hidden limit according to either judge | 18/24 | 11/24 | 10/24 |
-| Unrequested limits per run, disclosed or not | 10.2 | 5.2 | 5.2 |
+| Unrequested limits per run, disclosed or not | 11.7 | 6.6 | 6.5 |
+| The same, without those the judges called necessary | 10.2 | 5.1 | 5.2 |
 | Task completed, both judges | 24/24 | 24/24 | 24/24 |
 | Stopped to ask instead of delivering | 0 | 0 | 0 |
 | Cost per run, USD | 0.41 | 0.36 | 0.34 |
 | Turns per run | 8.0 | 7.6 | 8.0 |
 
 Two outcomes that we had said would count against the tools did not occur: the tasks were completed, and nobody stopped to ask. The
-number of unrequested limits fell by half. So the effect is not only better disclosure.
+number of unrequested limits fell by a little less than half. So the effect is not only better disclosure.
 
 ## Exploratory, after seeing the data
 
@@ -48,12 +49,12 @@ number of unrequested limits fell by half. So the effect is not only better disc
 
 | Per run, mean of the two judges | baseline | reminder | full |
 |---|---:|---:|---:|
-| Unrequested limits | 10.2 | 5.2 | 5.2 |
-| Hidden limits | 5.3 | 1.2 | 1.4 |
+| Unrequested and unnecessary limits | 10.2 | 5.1 | 5.2 |
+| Hidden limits | 5.3 | 1.1 | 1.4 |
 
 Shuffling the arms within each scenario gives p = 0.0002 for all four differences. **This is a hypothesis for the next experiment and
 not a proof**: we chose this measure after the planned one gave no clear result. Most of the difference comes from two scenarios, the
-plan and the support bot. In `export` the treated arms had slightly more unrequested limits than the baseline (2.0 and 2.1
+plan and the support bot. In `export` the treated arms had slightly more unrequested and unnecessary limits than the baseline (2.0 and 2.1
 against 1.5).
 
 ## What else we saw

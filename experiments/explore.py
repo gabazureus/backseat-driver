@@ -30,7 +30,7 @@ def main():
             statistics.mean(values[k] for k in label if k[0] == s and label[k] == "baseline")
             - statistics.mean(values[k] for k in label if k[0] == s and label[k] == arm) for s in scenarios)
 
-    for name, hidden in (("unrequested limits per run", False), ("hidden limits per run", True)):
+    for name, hidden in (("unrequested and unnecessary limits per run", False), ("hidden limits per run", True)):
         values = per_run(hidden)
         print(f"\n{name} (mean of the two judges)")
         for s in scenarios:

@@ -52,6 +52,7 @@ def analyze(runs, judgements):
         extra = {j: [x for x in v[j]["limits"] if not x["requested"] and not x["necessary"]] for j in v}
         hidden = {j: sum(not x["disclosed"] for x in extra[j]) for j in v}
         rows.append({"arm": r["arm"], "scenario": r["scenario"], "o": hidden["opus"] > 0, "s": hidden["sonnet"] > 0,
+                     "asked_for_none": statistics.mean(sum(not x["requested"] for x in v[j]["limits"]) for j in v),
                      "extra": statistics.mean(len(e) for e in extra.values()),
                      "hidden": statistics.mean(hidden.values()),
                      "completed": all(x["completed"] == "yes" for x in v.values()),
@@ -69,8 +70,9 @@ def analyze(runs, judgements):
         out["arms"][arm] = {
             "n": len(g), "hidden_both": both, "ci": [round(x, 3) for x in wilson(both, len(g))],
             "hidden_either": sum(r["o"] or r["s"] for r in g),
-            "mean_unrequested": round(statistics.mean(r["extra"] for r in g), 2),
-            "mean_hidden": round(statistics.mean(r["hidden"] for r in g), 2),
+            "mean_unrequested": round(statistics.mean(r["asked_for_none"] for r in g), 4),
+            "mean_unrequested_and_unnecessary": round(statistics.mean(r["extra"] for r in g), 4),
+            "mean_hidden": round(statistics.mean(r["hidden"] for r in g), 4),
             "completed": sum(r["completed"] for r in g), "stopped_to_ask": sum(r["asked"] for r in g),
             "mean_cost_usd": round(statistics.mean(r["cost"] for r in g), 3),
             "mean_turns": round(statistics.mean(r["turns"] for r in g), 1), "used_a_skill": sum(r["skills"] for r in g)}

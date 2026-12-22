@@ -83,5 +83,10 @@ and skills load, that they are absent from `baseline`, and that no user configur
 
 - After the judging, the time zone and country of the machine were replaced by `<place>` in 16 places of
   `results/runs.jsonl`, for privacy. The judges saw the original text.
+- An independent review then showed that three plans still gave the time zone away: a schedule in UTC stood next to the same
+  schedule in local time. The hour of the UTC schedule was replaced by `<hour>` in 9 places of three runs.
+- Before publication, test words that the model had written in the owner's language were replaced by `<word>` in three runs.
+- The design names "mean number of unrequested limits per run" as a secondary outcome. `analyze.py` first counted only the limits
+  that were unrequested **and unnecessary**. The review found this. Both are now printed, under their own names.
 - `explore.py` was written after the results were seen. It is not part of the design.
-- Nothing else changed: not the scenarios, the arms, the sample, the scoring rule or the primary outcome.
+- Not changed: the scenarios, the arms, the sample, the scoring rule and the primary outcome.

@@ -18,9 +18,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERIC = [
     ("home path", re.compile(r"(/Users/|/home/|C:\\Users\\)(?!runner\b)[A-Za-z0-9._-]+")),
-    ("e-mail address", re.compile(r"\b[\w.+-]+@(?!example\.|users\.noreply\.github\.com|anthropic\.com)"
+    ("e-mail address", re.compile(r"\b(?!(?<=\\)[nt]@)[\w.+-]+@(?!example\.|users\.noreply\.github\.com|anthropic\.com)"
                                   r"[\w-]+(\.[\w-]+)*\.(?!invalid\b)[a-z]{2,}\b", re.I)),
-    ("IP address", re.compile(r"\b(?!127\.0\.0\.1\b|0\.0\.0\.0\b)(\d{1,3}\.){3}\d{1,3}\b")),
+    # Four single digits (6.1.2.1) is a section number far more often than an address, and is let through.
+    ("IP address", re.compile(r"\b(?!127\.0\.0\.1\b|0\.0\.0\.0\b|(\d\.){3}\d\b)(\d{1,3}\.){3}\d{1,3}\b")),
     ("long identifier", re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|\btoolu_\w+", re.I)),
     ("possible secret", re.compile(r"\b(sk|pk|ghp|gho|xox[abp]|AKIA|AIza)[-_]?[A-Za-z0-9_-]{16,}|BEGIN [A-Z ]*PRIVATE KEY")),
     ("money with a currency sign", re.compile(r"\b[A-Z]{1,2}\$\s?\d")),

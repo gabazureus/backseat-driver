@@ -216,3 +216,20 @@ Fields:
 - **Owner told**: in the chapter and here.
 - **Decided by**: `claude-choice`.
 - **Otherwise**: real interviews, which the author did not propose at the time.
+
+### E018 (2026-12-22). Quotations are short because of a limit of Claude's
+- **Happened**: Claude's copyright rules allow only one short quotation from a source it found by itself. The most important
+  public source, the vendor's system card, has a full paragraph on this behaviour and two detailed internal cases. The
+  report paraphrases them and quotes one sentence. The link and the section numbers are given so that anyone can read the
+  original.
+- **Owner told**: here and in the closing report of the work.
+- **Decided by**: `claude-limit`.
+- **Otherwise**: the paragraph would be quoted whole, which would be stronger than a paraphrase by the model it describes.
+
+### E019 (2026-12-22). Bugs in the anonymity checker's first version
+- **Happened**: the checker took section numbers for network addresses, and a line break before a Python decorator for an
+  e-mail address. The author narrowed two rules. That makes a checker quieter, which is exactly the kind of change that can
+  hide something, so it is recorded. Addresses made of four single digits are now let through.
+- **Owner told**: here.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: the check in CI would fail on this repository's own text.

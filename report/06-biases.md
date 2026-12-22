@@ -74,8 +74,8 @@ much as the model did.
 
 ## B7. Round numbers
 
-**Evidence.** In the Claude-origin rows that one coder classed as numeric caps, 86 of the 123 numbers from 2 upwards are
-multiples of five. The most common are 20, 2, 10, 3 and 5.
+**Evidence.** In the Claude-origin rows classed as numeric caps, 85 of the 126 numbers from 2 upwards are
+multiples of five. The most common are 2, 20, 10, 3 and 5.
 **Another explanation.** People do the same. A round number is fine as a guess, if somebody says that it is one.
 
 ## B8. Limits defend themselves

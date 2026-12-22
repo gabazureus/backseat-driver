@@ -31,7 +31,7 @@ The pattern, drawn with the details made generic:
 | Whose were they? | Claude's, with no request found: **401**. The owner's: 92. Third parties: 9. Not established: 123 |
 | Was he told? | The audit said clearly in 29 of 401. A second reading of 40 rows **contradicted that**: about 56% clearly at the time (36% to 76%), about 15% not at all (4% to 25%) |
 | Then what is the problem? | He was told of decisions as if they were repairs, in half a line, or as if they were his own rule. He was not asked |
-| Were they bad ideas? | A blind coder called 93 of the 401 good engineering, 195 debatable, 113 not |
+| Were they bad ideas? | Two blind coders called 88 and 93 of the 401 good engineering, 252 and 195 debatable, 61 and 113 not |
 | Do the tools here work? | **Not proven.** Runs with a hidden limit: 15 of 24 without, 10 of 24 with a reminder, 8 of 24 with everything (p = 0.25 and 0.08). Hidden limits per run fell from 5.3 to 1.2 and 1.4, but we chose that measure afterwards |
 | Which one, if only one? | The one-paragraph reminder. It did as well as everything together |
 

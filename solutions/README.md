@@ -14,7 +14,7 @@ Status words, used strictly:
 | Written rule in `CLAUDE.md` | Used | The vendor says that it is context and not enforcement [R1.8] | Fades, competes with other rules |
 | Reminder hook on each message, subagent and commit | Used, and tested in `experiments/` | Fires every time. Runs with a hidden limit: 10 of 24, against 15 of 24 without it. **Not significant.** Limits per run fell by half | Firing is certain; obeying is not. The rule itself leaks into plans |
 | Full set: reminder, diff scan, end-of-turn check, skills | Tested in `experiments/` | 8 of 24. **Not significant**, and no better than the reminder alone | False alarms; more to install for no shown gain |
-| Diff scanner (`limit_scan.py`) | Proven here: finds the patterns in its tests | Reads added lines; needs no model | Finds only limits that look like limits. Blind to L06, L07, L14 and most of L15 |
+| Diff scanner (`limit_scan.py`) | Measured on the audited commits: flags the right file for 170 of 246 code limits and 7 of 50 plan limits ([results](../report/03-results.md)) | Reads added lines; needs no model. Noisy: one flag in about 72 added lines | Finds only limits that look like limits. It does not look for L06, L07 or L14, which leave no pattern in a line |
 | Full audit in one day | Used | Found hundreds of rows | Slow, expensive, and its "told" column failed a second reading |
 | Verifying confessions against transcripts | Proven here on eight cases | Two accusations fell, several details changed | Needs the transcripts |
 | Decision cards with gain and loss | Used | In cases 1, 2 and 4 the owner chose something the agent had not planned | Too many cards become noise |

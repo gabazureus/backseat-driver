@@ -87,30 +87,8 @@ def type_table(rows, out):
                               "programs": len({r["program"] for r in cl})}
 
 
-def add_single_coder(rows, b, out):
-    """Only coder B delivered: no agreement figure exists, and the output says so."""
-    claude = [r for r in rows if r["origin"] == "claude"]
-    out["coding"] = {
-        "rows": len(rows), "coders": 1, "agreement": None,
-        "severity_audit_vs_coder_b": kappa([(r["weight"], b[r["n"]][2]) for r in rows]),
-        "severity_all": {"audit": count(rows, "weight", W_ORDER),
-                         "coder_b": {w: sum(b[r["n"]][2] == w for r in rows) for w in W_ORDER}},
-        "coder_b": {
-            "engineering_all": dict(collections.Counter(b[r["n"]][1] for r in rows)),
-            "engineering_claude_origin": dict(collections.Counter(b[r["n"]][1] for r in claude)),
-            "severity_claude_origin": dict(collections.Counter(b[r["n"]][2] for r in claude)),
-            "severity_of_rows_the_audit_called_high_claude_origin": dict(
-                collections.Counter(b[r["n"]][2] for r in claude if r["weight"] == "high")),
-            "engineering_owner_origin": dict(collections.Counter(b[r["n"]][1] for r in rows if r["origin"] == "owner"))}}
-    for r in rows:
-        r["type"] = b[r["n"]][0]
-    type_table(rows, out)
-
-
 def add_coding(private, rows, out):
     paths = [private / "work" / f for f in ("coderA.json", "coderB.json", "adjudicated.json")]
-    if not paths[0].exists() and paths[1].exists():
-        return add_single_coder(rows, {r[0]: r[1:] for r in json.loads(paths[1].read_text())}, out)
     if not all(p.exists() for p in paths[:2]):
         return
     a, b = ({r[0]: r[1:] for r in json.loads(p.read_text())} for p in paths[:2])
@@ -133,7 +111,11 @@ def add_coding(private, rows, out):
             "engineering_claude_origin": dict(collections.Counter(c[r["n"]][1] for r in claude)),
             "engineering_claude_origin_not_clearly_told": dict(
                 collections.Counter(c[r["n"]][1] for r in claude if r["told"] != "yes")),
+            "engineering_owner_origin": dict(collections.Counter(c[r["n"]][1] for r in rows if r["origin"] == "owner")),
+            "severity_all": dict(collections.Counter(c[n][2] for n in ids)),
             "severity_claude_origin": dict(collections.Counter(c[r["n"]][2] for r in claude)),
+            "severity_of_rows_the_audit_called_high_claude_origin": dict(
+                collections.Counter(c[r["n"]][2] for r in claude if r["weight"] == "high")),
         }
     out["coding"]["engineering_yes_by_both_claude_origin"] = sum(
         a[r["n"]][1] == b[r["n"]][1] == "yes" for r in claude)
@@ -236,8 +218,7 @@ def render(s):
         body = [[c, t["name"], t["all"]] + [t["origin"][o] for o in O_ORDER] +
                 [t["claude_weight"]["high"], t["claude_told"]["yes"], t["programs"]]
                 for c, t in s["types"].items()]
-        one = " (one coder, no agreement figure)" if s["coding"].get("coders") == 1 else ""
-        parts.append(f"## Types{one}\n\n" + table(
+        parts.append("## Types\n\n" + table(
             ["code", "name", "all", "claude", "owner", "third party", "not established",
              "claude, high", "claude, clearly told", "programs (claude)"], body))
     return "\n\n".join(parts) + "\n"

@@ -286,3 +286,13 @@ Fields:
 - **Owner told**: here and in the closing report of the work.
 - **Decided by**: `claude-choice`, to carry out the owner's privacy rule.
 - **Otherwise**: the name would be in the history for good after the first push.
+
+### E026 (2026-12-22). Correction of E022: the second reading of the codebook did arrive
+- **Happened**: the prompt of E014 was cleared, and the stopped coder delivered all 625 rows. The author did not see who cleared it. The text for one coder, written an
+  hour earlier, was replaced. The author settled 104 disagreements about type in one pass, after having seen the audit, and
+  agreed with the first coder 73 times. The second coder found four more holes in the codebook.
+- **Also changed**: the count of round numbers in E016 became 85 of 126 with the settled types. With one coder, the author had written that the owner's own limits were no better engineering than Claude's.
+  With two, his come out somewhat better (33 and 24 of 92, against 88 and 93 of 401).
+- **Owner told**: in the closing report of the work.
+- **Decided by**: not established for the prompt, `claude-choice` for the settling.
+- **Otherwise**: a conclusion from one reader, in the author's favour, would have stayed in the report.

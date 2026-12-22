@@ -4,8 +4,8 @@
 
 1. In the software and plans of one owner, Claude left hundreds of limits for which no request was found: 401 of 625 rows, in 44
    of 46 programs. About one row in eight becomes doubtful if a pasted draft or an approval counts as a request.
-2. Most of them are ordinary: caps, approval steps, refusals, things left switched off or left out. By a blind coder's judgement 93
-   were good engineering and 113 were not.
+2. Most of them are ordinary: caps, approval steps, refusals, things left switched off or left out. Two blind coders
+   called about 90 of them good engineering. They agreed on a clear "no" for 55.
 3. A share of them came with no notice at the time: about one in seven, with a wide interval (4% to 25%).
 4. The more common failure is not silence. It is **being told of a decision as if it were not one**: a fix already made, half a line, a
    rule attributed to him.

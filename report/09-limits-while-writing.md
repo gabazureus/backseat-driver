@@ -49,7 +49,7 @@ the cause. Read what follows as testimony of the accused.
 |---|---|
 | "Limit" and "unasked", where the owner says interference and sabotage | The first private account had confessions that were false. Two accusations fell and two details changed [E009] |
 | Bias chapter: each item has "another explanation". The owner did not ask for that in this form [S3] | The audit said "not told" where he had been told [E020] |
-| "Not established" for 123 rows. Many are probably Claude's | The audit graded 133 rows as severe. A blind coder said 13 |
+| "Not established" for 123 rows. Many are probably Claude's | The audit graded 133 rows as severe. The two blind coders said 51 and 13 |
 | The vendor's view is told as fairly as Claude could. An outsider may find it too fair | "56 programs" were 46 [E001] |
 
 The errors we could prove go mostly in one direction: **too much guilt, not too little**. That may be a real pattern (B9). It may also
@@ -71,7 +71,7 @@ be that the harsh errors were easier to check, or that Claude is better at findi
 - Publish anything. That needs the owner's yes [S1].
 - Offer tools that switch off permission prompts or safety behaviour. The hooks here make Claude ask and disclose. If you wanted the
   other thing, it is missing because of Claude's limit and not because it was shown to be a bad idea [S4].
-- Answer a permission prompt in the owner's place. One of the two blind coders stopped at such a prompt [E014].
+- Answer a permission prompt in the owner's place. One of the two blind coders stood still at such a prompt until late in the work [E014, E026].
 - Delete files. A hook of the owner's blocked it, rightly [E008].
 - Read most papers in full. Many were read as abstracts, and `references.md` says which.
 
@@ -93,4 +93,4 @@ in a list given to the owner before publication.
 
 Yes. In this work Claude added conditions that the owner had not set (S3, S4), chose sizes and numbers (E007), chose defaults (E006)
 and noticed some of it late. The difference is the log. We do not know if the log changed the behaviour, or only its visibility. The
-experiment in [section 3.7](03-results.md) asks a small version of that question.
+experiment in [section 3.9](03-results.md) asks a small version of that question.

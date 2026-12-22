@@ -14,7 +14,7 @@
              +----------------+-----------------+--------------------+
              v                v                 v                    v
       recompute.py     blind recoding      re-check of "told"   case verification
-      every total      1 coder, codebook   40 sampled rows,     8 cases, trying
+      every total      2 coders, codebook  40 sampled rows,     8 cases, trying
                        fixed beforehand    in the transcripts   to refute
              +----------------+-----------------+--------------------+
                               |
@@ -47,13 +47,18 @@ is a code (P01, P02 ...) in the data used here.
 
 ## 2.3 Blind recoding
 
-A [codebook](codebook.md) was committed before any row was coded again. The plan was that two Claude subagents of different
-sizes would code all 625 rows for type, for whether it is defensible engineering, and for severity. They would see only the limit
-and its effect: not the origin, not the notice, not the audit's severity.
+A [codebook](codebook.md) was committed before any row was coded again. Two Claude subagents of different sizes coded all
+625 rows for type, for whether it is defensible engineering, and for severity. They saw only the limit and its effect: not the
+origin, not the notice, not the audit's severity.
 
-**The plan was not carried out.** One of the two stopped at a permission prompt and delivered nothing (log entry E014). So every
-figure on types and engineering comes from **one coder**, and there is no agreement figure for them. For severity we can compare that
-coder with the audit.
+| Field | Raw agreement | Cohen's kappa |
+|---|---:|---:|
+| Type (15 values) | 83% | 0.82 |
+| Defensible engineering (3 values) | 66% | 0.44 |
+| Severity (3 values) | 67% | 0.42 |
+
+The author settled the 104 disagreements about type: 73 times for the first coder and 31 times for the second. The author had seen
+the audit before, so that step was not blind. For the other two fields nothing was settled, and both distributions are printed.
 
 ## 2.4 Was he told? A re-check
 

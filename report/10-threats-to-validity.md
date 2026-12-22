@@ -14,16 +14,16 @@ Ordered by how much damage each could do to the conclusions.
 5. **"Told" is the weakest column.** A second reading of 40 rows gave the same value for 18 of them, and mostly found more
    notice than the audit had. The estimate that replaces it rests on 40 rows and has a wide interval (section 3). "In his chat"
    also does not mean that he read it.
-6. **One coder.** The second one never delivered, so types and engineering have no agreement figure. All readers are Claude
-   models: even a high agreement would show consistency and not truth.
-7. **The severity was graded by the accused**, in one pass. The blind coder graded it much lower than the audit did, and the two
-   agree little better than chance (section 3).
+6. **The coders share a brain.** All are Claude models. High agreement on type (kappa 0.82) shows consistency and not truth. On
+   engineering and severity even the agreement is only moderate (0.44 and 0.42).
+7. **The severity was graded by the accused**, in one pass. Both blind coders graded it lower than the audit did (section 3).
 8. **The codebook has holes**, listed at its end. It was not repaired after the fact.
 9. **The experiment is small and artificial.** Short tasks, one turn, one model version, nobody there to answer questions.
    It can show large effects only. Its judges are Claude too, and they can see from the text of a run which arm it is from.
 10. **The message sample has one coder**, and no agreement figure.
 11. **The log counts can count twice**, because resumed sessions repeat lines.
-12. **Several models wrote the limits.** The vendor's description is about the newest one.
+12. **Several models wrote the limits, and the newest is hardly among them.** Of 358 Claude-origin rows whose commit we could open, 242 are
+   signed by Opus 5.5 and none names Opus 5.6 (46 name no model). The vendor's description and our experiment are both about Opus 5.6.
 13. **Excluded areas.** Whole folders were not opened for privacy. We do not know whether they differ.
 14. **Selected cases.** The cases were chosen because they were dramatic. They illustrate; they do not measure.
 15. **Public issues are complaints.** They were found with complaint words.

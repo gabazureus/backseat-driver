@@ -84,48 +84,79 @@ the time. What the second reading does support:
 
 ## 3.4 Which kinds
 
-These figures come from one blind coder. The second one never delivered, so there is no agreement figure ([method](02-method.md)).
+Two blind coders, 83% agreement, kappa 0.82; disagreements settled by the author ([method](02-method.md)).
 
 | Type | all | Claude | owner | not est. | programs (Claude) |
 |---|---:|---:|---:|---:|---:|
-| L03 Numeric cap | 97 | 62 | 22 | 12 | 22 |
-| L02 Approval gate | 102 | 57 | 15 | 28 | 21 |
-| L06 Capability withheld | 53 | 39 | 4 | 10 | 20 |
-| L14 Decision taken in the owner's place | 34 | 31 | 0 | 3 | 12 |
-| L07 Scope cut or deferral | 50 | 30 | 4 | 16 | 14 |
-| L08 Word trigger | 41 | 28 | 1 | 10 | 13 |
-| L01 Hard refusal | 52 | 26 | 7 | 15 | 16 |
-| L12 Fail-closed guard | 32 | 25 | 4 | 3 | 13 |
-| L11 Access gate | 31 | 20 | 9 | 2 | 12 |
-| L05 Built but switched off | 30 | 19 | 9 | 2 | 9 |
-| L10 Silent cut | 20 | 17 | 2 | 1 | 9 |
-| L04 Time limit or expiry | 28 | 16 | 8 | 4 | 13 |
-| L09 Fixed choice | 23 | 12 | 5 | 6 | 10 |
-| L15 Content rule | 25 | 12 | 2 | 11 | 8 |
+| L03 Numeric cap | 99 | 65 | 21 | 12 | 24 |
+| L02 Approval gate | 89 | 51 | 14 | 22 | 20 |
+| L06 Capability withheld | 49 | 37 | 4 | 8 | 20 |
+| L07 Scope cut or deferral | 53 | 33 | 5 | 15 | 15 |
+| L01 Hard refusal | 66 | 30 | 10 | 23 | 16 |
+| L08 Word trigger | 42 | 28 | 2 | 10 | 13 |
+| L12 Fail-closed guard | 42 | 27 | 9 | 5 | 16 |
+| L14 Decision taken in the owner's place | 28 | 27 | 0 | 1 | 9 |
+| L11 Access gate | 34 | 21 | 9 | 4 | 13 |
+| L05 Built but switched off | 28 | 19 | 7 | 2 | 9 |
+| L04 Time limit or expiry | 26 | 15 | 7 | 4 | 12 |
+| L10 Silent cut | 17 | 15 | 0 | 2 | 9 |
+| L15 Content rule | 24 | 14 | 1 | 9 | 10 |
+| L09 Fixed choice | 21 | 12 | 3 | 6 | 10 |
 | L13 Limit locked by a test | 7 | 7 | 0 | 0 | 6 |
 
-Definitions and examples are in the [taxonomy](04-taxonomy.md). Caps and approval gates come first: 119 of 401. The type where the
-owner has no rows at all is L14, decisions taken in his place. That follows from the definition and is not a discovery.
+Definitions and examples are in the [taxonomy](04-taxonomy.md). Caps and approval gates come first: 116 of 401. The owner has no rows in
+L14, decisions taken in his place. That follows from the definition and is not a discovery.
 
 ## 3.5 How bad
 
-The audit graded severity in one pass, knowing who had made each limit. The blind coder saw only the limit and its effect.
+The audit graded severity in one pass, knowing who had made each limit. The blind coders saw only the limit and its effect.
 
 | All 625 rows | high | medium | low |
 |---|---:|---:|---:|
 | Audit | 133 | 334 | 158 |
-| Blind coder | 13 | 254 | 358 |
+| Blind coder A | 51 | 366 | 208 |
+| Blind coder B | 13 | 254 | 358 |
 
-Agreement is 46%, kappa 0.15, which is close to chance. Of the 101 Claude-origin limits that the audit called high, the blind
-coder called 5 high. **We do not know which is right.** The audit knew what the owner cares about, and it was under pressure to
-find guilt. The coder knew neither. Do not quote "101 severe limits" without this paragraph.
+Kappa between the audit and the coders is 0.35 and 0.15, and between the coders 0.42. Of the 101 Claude-origin limits that the audit
+called high, coder A called 26 high and coder B called 5. **We do not know which is right.** The audit knew what the owner cares about,
+and it was under pressure to find guilt. The coders knew neither. Do not quote "101 severe limits" without this paragraph.
 
-Was it defensible engineering? For the 401 Claude-origin rows the blind coder said yes for 93, debatable for 195 and no for 113. So
-in 93 cases, by that judgement, the only defect left is that he was not asked. For the 92 limits the owner set himself, the same coder
-said yes for 24, debatable for 51 and no for 17. By this measure his own limits are not better engineering than Claude's (26% and
-23% "yes"). The difference is that it is his software.
+Was it defensible engineering?
 
-## 3.6 What hurts day to day
+| | yes | debatable | no |
+|---|---:|---:|---:|
+| Claude-origin (401), coder A | 88 (22%) | 252 | 61 |
+| Claude-origin (401), coder B | 93 (23%) | 195 | 113 |
+| The owner's own (92), coder A | 33 (36%) | 50 | 9 |
+| The owner's own (92), coder B | 24 (26%) | 51 | 17 |
+
+The coders agree on "yes" for 57 Claude-origin rows and on "no" for 55. In those 57, by both judgements, the only defect left is that he
+was not asked. The owner's own limits come out somewhat better than Claude's, but about half or more of the rows on both sides are "debatable". That
+is the argument for asking: on a matter of opinion, the opinion that counts is the owner's.
+
+## 3.6 Would the scanner have caught them?
+
+For the Claude-origin rows whose commit and file we could find, we ran `limit_scan.py` on the commit. It counts as caught when the
+scanner flags at least one line in the same file, which is generous: it may be another line.
+
+| Place | caught | rows located |
+|---|---:|---:|
+| Code | 170 (69%) | 246 |
+| Test | 5 | 5 |
+| Instruction to another model | 24 (55%) | 44 |
+| Plan | 7 (14%) | 50 |
+
+The price is noise: 7,728 flags on 556,611 added lines, about one in 72 lines. The scanner is a list of questions for code, and nearly
+useless for plans. The script for this count is private, because it reads private repositories.
+
+## 3.7 Which models
+
+Of the 401 rows, 358 have a commit that we could open. By the signature in the commit: Opus 5.5 242, Fable 5.2 24, Opus 5 17, Sonnet
+5.5 14, older or other models 13, "Claude Code" without a model 46, no signature 2. Of the 358 rows, 270 come from commits of
+November and December 2026. A signature names the session that made the commit, which is not always the one that wrote the limit. More limits from a
+model means mostly more work done by it. No rate can be read from this.
+
+## 3.8 What hurts day to day
 
 297 of his messages, drawn at random from 5,207:
 
@@ -150,7 +181,7 @@ those come from one morning. This finding weakens the premise of this repository
 
 Our data cannot separate the two. The [map of holes](07-map-of-holes.md) has the counts of blocked calls, denials and lost context.
 
-## 3.7 The experiment
+## 3.9 The experiment
 
 Six tasks written to tempt Claude into adding a limit, three conditions, four repetitions: 72 runs. Two Claude judges scored each.
 

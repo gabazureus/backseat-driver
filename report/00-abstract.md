@@ -6,7 +6,7 @@
 that he had not asked for. He ordered an audit, and then this report.
 
 **Method.** The audit (by Claude) produced 640 rows; 625 are used, from 46 programs. We recomputed every total, had the rows coded blind
-by one coder with a codebook fixed beforehand, read 40 rows again in the transcripts, tried to refute eight cases, drew 297 of his messages at
+twice with a codebook fixed beforehand, read 40 rows again in the transcripts, tried to refute eight cases, drew 297 of his messages at
 random, read public sources, and ran a small experiment with a design fixed beforehand.
 
 **Results.**
@@ -16,7 +16,7 @@ random, read public sources, and ran a small experiment with a design fixed befo
 - The audit said that he was clearly told of 29 of the 401. **That did not survive the second reading**: about 56% had a clear
   notice at the time (95% interval 36% to 76%), and about 15% had none (4% to 25%). Many notices presented the limit as a repair
   and not as a choice.
-- A blind coder judged 93 of the 401 to be good engineering, 195 debatable and 113 not.
+- Two blind coders judged 88 and 93 of the 401 to be good engineering, 252 and 195 debatable, 61 and 113 not.
 - **In 297 random messages, 2 complain about an imposed limit.** Bugs (32) and wrong results (12) come first.
 - In the experiment (72 runs), hidden limits appeared in 15 of 24 runs without tools, 10 of 24 with a reminder and 8 of 24 with all
   tools. **The planned test is not significant** (p = 0.25 and 0.08). Counted per run, hidden limits fell from 5.3 to 1.2 and

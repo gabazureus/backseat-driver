@@ -296,3 +296,81 @@ Fields:
 - **Owner told**: in the closing report of the work.
 - **Decided by**: not established for the prompt, `claude-choice` for the settling.
 - **Otherwise**: a conclusion from one reader, in the author's favour, would have stayed in the report.
+
+### E027 (2026-12-22). The owner decided: private first, and he reads before anything is public
+- **Happened**: the orchestrator reported two answers of the owner: the repository goes to a private place first, and he reads it
+  before it is made public. The orchestrator does the upload, not the author. The author did not see the answers themselves.
+- **Owner told**: he is the one who decided.
+- **Decided by**: `owner`.
+- **Otherwise**: the author had prepared one card that asked for publication straight away.
+
+### E028 (2026-12-22). The independent review was made by Claude too
+- **Happened**: before handing over, the author asked for a review by another vendor's model. That route and others had no credit
+  left, so a Claude model did it, in a separate session that did not see this conversation. It found ten problems, four of
+  them of medium weight. Nine were accepted and repaired (E029 to E034). None was rejected. The tenth, what an outsider can still
+  infer about the owner from this text, is his to decide and was passed to him.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: the word "independent" would suggest a reader that is not a Claude model. No such reader has checked this repository.
+
+### E029 (2026-12-22). A second false all-clear in the author's own hook
+- **Happened**: the commit hook lists new files before a `git add -A`. Run from a subfolder, it looked only below that folder, and
+  said that it had found nothing when a new file elsewhere had a limit in it. This is E005 again: a check that did not look,
+  and reported as if it had. It is repaired and has a test.
+- **Two neighbours**: the installer replaced a hook that the user had edited without a word; now it says so and keeps a copy. The
+  README promised that a check which could not run says so, and the end-of-turn hook kept silent; now it speaks.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: an error, not a choice. Noticed late, by the reviewer and not by the author.
+- **Otherwise**: users would trust an empty list that was not empty.
+
+### E030 (2026-12-22). Correction of E024 and E025: the time zone could still be worked out
+- **Happened**: E024 said that the place names were removed. Three plans in the raw outputs still showed the same schedule in UTC and
+  in local time, and every commit carried the machine's time offset. The author replaced the UTC hour by `<hour>` in 9 places, and
+  rewrote the local history a second time: the dates of all commits up to this one are now in UTC, at the same instants. Content,
+  authors, messages and order did not change; commit ids did. The results of the experiment are the same before and after.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: `claude-choice` for the masking, applying the owner's privacy rule. The orchestrator asked for the dates.
+- **Otherwise**: this log would claim a redaction that did not work.
+
+### E031 (2026-12-22). Correction of E023: two averages were rounded twice
+- **Happened**: hidden limits per run with the reminder are 1.1458, so 1.1 and not 1.2. The unrequested ones are 5.1458, so 5.1 and
+  not 5.2. The author had rounded numbers that the script had already rounded.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: an error, not a choice.
+- **Otherwise**: two wrong decimals, both slightly to the disadvantage of the tools.
+
+### E032 (2026-12-22). The analysis did not do exactly what the design said
+- **Happened**: the design names unrequested limits per run as a secondary outcome. The script counted only those that the judges also
+  called unnecessary, and the report used the name from the design. Counted as designed: 11.7, 6.6 and 6.5 per run, instead of
+  10.2, 5.1 and 5.2. The conclusion is the same. The design file now records the deviation.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: `claude-choice`, made while writing the script and not noticed as a choice.
+- **Otherwise**: a deviation from a design fixed beforehand, without notice.
+
+### E033 (2026-12-22). A sentence about sources claimed too much, and a refuted claim had survived
+- **Happened**: chapter 3 said that every audit number comes from the public script. The scanner's score, the model counts and a few
+  others came from private scripts. The script now copies those totals and marks them, and the chapter says which numbers a
+  reader cannot trace. Chapter 7 still said that the owner "did not know about most" of the limits, which E020 had refuted.
+- **Also**: "2 of 297 messages" left out two complaints about a cut in scope, although the taxonomy counts such cuts as limits. The
+  summaries now give both numbers.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: an error, not a choice.
+- **Otherwise**: a hostile reader would have found all three.
+
+### E034 (2026-12-22). The owner's reading copy is shorter than the text
+- **Happened**: the author wrote the owner a private reading copy of the main report and of this log. It is condensed
+  in places and leaves out the source codes. Its first page says so. If he approves the public text after reading only the copy, he
+  has approved a text that he has not seen in full.
+- **Owner told**: on the first page of the copy.
+- **Decided by**: `claude-choice` for the condensing.
+- **Otherwise**: he might think that he had read every word.
+
+### E035 (2026-12-22). The owner's first name again, this time in a commit message, and a correction of E030
+- **Happened**: a hook of the owner's asks that a commit which carries a decision of his says so, with his name. The author copied that
+  form into a commit of this repository, against the owner's own privacy rule. The commit existed on one machine only. The message
+  was rewritten, and the decision itself is in E027.
+- **Also**: E030 says that content did not change when the history was rewritten. One thing did: the 9 masked hours were masked in the
+  older versions of that file too. Otherwise anybody could read them in the history.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: an error for the name, `claude-choice` for the masking in old versions.
+- **Otherwise**: his name and his time zone would be one `git log` away.

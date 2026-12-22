@@ -84,3 +84,11 @@ All coders are Claude models. Agreement between them measures consistency, not t
 ## Changes after coding began
 
 None.
+
+## Problems found while coding (the codebook was not changed)
+
+- No type fits a control that exists and does nothing.
+- Precedence rules 3 and 6 can point to different types when a word match leads to an absolute refusal.
+- L05, L07 and L12 overlap for a feature that is built, waits for configuration, and is therefore off.
+- L14 was stretched by one coder to include documents and mere recommendations.
+- `engineering` is hard to judge for approval gates, where the right answer depends on the owner.

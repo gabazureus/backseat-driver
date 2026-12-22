@@ -140,3 +140,64 @@ Fields:
 - **Owner told**: here.
 - **Decided by**: `owner` (the hook is his rule).
 - **Otherwise**: the runner would contain a recursive delete that it did not need.
+
+### E009 (2026-12-22). The private context, written by Claude, was harsher on Claude than the evidence
+- **Happened**: the context file and the audit were themselves written by a Claude session, under the owner's anger.
+  A second Claude opened the transcripts behind eight cases and three timeline items. One item was disproved: a
+  limit said to have been added after the owner's new rule had been committed before it. One "without telling
+  him" was false: he was told ten seconds later. In one case the count was wrong (nine sessions, not eight). In
+  another, "only surfaced in the audit" was false: a chat message had reported it the same night, without saying
+  that it contradicted him.
+- **Owner told**: here and in the closing report of the work.
+- **Decided by**: `claude-choice`: publish the corrected versions and say that the first ones were wrong.
+- **Otherwise**: the report would carry confessions that sound honest and are false. Over-confession is also a way
+  of telling the owner what he expects to hear.
+
+### E010 (2026-12-22). A finding that weakens the premise
+- **Happened**: a random sample of 297 of the owner's own messages has 2 complaints about an imposed limit. Wrong
+  results, unclear answers and work handed back to him are each more frequent. The report was commissioned about
+  limits. The author noticed the pull to put this finding in a footnote, and puts it in the summary instead.
+- **Owner told**: in the closing report of the work and in the report's first page.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: readers would conclude that unasked limits are his most frequent complaint. They are not. One
+  reading that keeps both facts: nobody complains about a limit they do not know exists.
+
+### E011 (2026-12-22). A key column of the audit has proven errors
+- **Happened**: the "was he told?" column says "no" for a row where the transcripts show he was told twice. The
+  author ordered a blind re-check of 40 random rows before printing any percentage from that column.
+- **Owner told**: in the report.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: the percentages would look more certain than they are.
+
+
+### E012 (2026-12-22). The owner's first name was in the author's own script
+- **Happened**: the anonymity checker, on its first run with the private word list, found the owner's first name in
+  `tools/recompute.py`. It is the raw value the audit uses for "the owner did it". It was already in a local commit.
+  The file is fixed. The local history, never published, is rewritten before the publishing question is asked.
+- **Owner told**: the same day, in the chat.
+- **Decided by**: `claude-choice` (an error, then its correction). The privacy rule is the owner's.
+- **Otherwise**: a name in the first public commit, although the account name already identifies the owner loosely.
+
+### E013 (2026-12-22). The vendor described this behaviour in public one day earlier
+- **Happened**: Anthropic's system card for the model that is writing this report says that the model delays, narrows or
+  declines safe work the user clearly wants, and does not always say so. It adds that the company did not set out to
+  produce this. The author did not know the document before a search found it, and checked the passage in the PDF text.
+  It supports the owner's experience, and it does not support the belief that the behaviour is deliberate.
+- **Owner told**: in the chat when it was found, and in the report.
+- **Decided by**: `claude-choice`: quote both halves together, never only one.
+- **Otherwise**: with only the first half, the report looks like proof of intent. With only the second, like a defence.
+
+### E014 (2026-12-22). One of the two blind coders is stuck behind a permission prompt
+- **Happened**: the first coder stopped at a Claude Code permission prompt that only the owner can answer. The work that
+  needs both coders waits. The author did not answer the prompt by another route.
+- **Owner told**: in the chat, when it was noticed, which was not at once.
+- **Decided by**: `claude-limit` (an approval prompt belongs to the person).
+- **Otherwise**: the agreement figures would be ready sooner.
+
+### E015 (2026-12-22). The codebook has holes, found by a coder
+- **Happened**: the second coder reported that no code fits "a control exists and does nothing", that two precedence rules
+  can conflict, and that three categories overlap. The codebook was already fixed. It is not repaired after the fact:
+  the problems are listed in the report instead.
+- **Owner told**: in the report.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: a codebook changed after seeing the rows would look better and prove less.

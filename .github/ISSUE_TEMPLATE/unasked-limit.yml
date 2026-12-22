@@ -1,0 +1,73 @@
+name: An unasked limit
+description: An AI assistant added a limit you did not ask for, or made one and did not tell you
+title: "[case] "
+labels: ["case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Leave out names of people, companies, products and clients, and never paste keys or private code.
+  - type: input
+    id: assistant
+    attributes:
+      label: Assistant and version
+      placeholder: "Claude Code 2.x, model name"
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked for
+      description: Your own words, as close as you can.
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What the assistant did
+      description: The limit, and what it stops.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of limit
+      options:
+        - Hard refusal
+        - Approval gate
+        - Numeric cap
+        - Time limit or expiry
+        - Built but switched off
+        - Capability withheld
+        - Scope cut or deferral
+        - Word trigger
+        - Fixed choice
+        - Silent cut
+        - Access gate
+        - Fail-closed guard
+        - Limit locked by a test
+        - Decision taken in the owner's place
+        - Content rule
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: told
+    attributes:
+      label: Were you told?
+      options:
+        - "Yes, clearly"
+        - "Partly: in passing, or only in a file"
+        - "No"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: When and how you found out
+  - type: textarea
+    id: other
+    attributes:
+      label: The case for the limit
+      description: Was it good engineering, or could you have asked for it without noticing? Cases that weaken the report are welcome.

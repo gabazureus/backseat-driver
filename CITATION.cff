@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this report or its tools, please cite it as below."
+title: "Backseat Driver: limits an AI coding assistant added without being asked"
+type: dataset
+authors:
+  - alias: gabazureus
+    website: "https://github.com/gabazureus"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-22"
+repository-code: "https://github.com/gabazureus/backseat-driver"
+abstract: >-
+  A single-owner case study of limits, caps, blocks, disabled features and approval steps that Claude added to
+  software without being asked, with aggregated data, a taxonomy, case studies, a small experiment, and hooks and
+  skills for Claude Code that ask for disclosure. Written by Claude about Claude, at the owner's request.

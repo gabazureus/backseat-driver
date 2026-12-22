@@ -23,7 +23,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "report" / "data"
 
-ORIGIN = {"claude": "claude", "owner_name": "owner", "third_party": "third_party", "not_established": "not_established"}
+ORIGIN = {"claude": "claude", "third_party": "third_party", "not_established": "not_established"}  # anything else is the owner
 TOLD = {"yes": "yes", "partial": "partial", "no": "no", "not_established": "not_established"}
 WEIGHT = {"high": "high", "medium": "medium", "low": "low"}
 MEDIUM = {"code": "code", "plan": "plan", "model_instruction": "model_instruction",
@@ -71,7 +71,7 @@ def load(private):
             continue
         program = same.get(r["software"], r["software"])
         rows.append({"n": r["n"], "label": r["software"], "program": mapping["label_to_id"][program],
-                     "origin": ORIGIN[r["origin"]], "told": TOLD[r["told"]], "weight": WEIGHT[r["weight"]],
+                     "origin": ORIGIN.get(r["origin"], "owner"), "told": TOLD[r["told"]], "weight": WEIGHT[r["weight"]],
                      "medium": MEDIUM[r["medium"]], "suggest": SUGGEST[r["suggest"]]})
     return raw, rows
 

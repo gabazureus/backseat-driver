@@ -28,7 +28,8 @@ random, read public sources, and ran a small experiment with a design fixed befo
 what the owner believes. The most useful description is not "it hides limits" but "it reports a decision as if it were not one".
 
 **Limits.** One owner, one vendor. The auditor, the coders, the second reader, the judges and the author were all Claude models; no
-person and no other vendor's model checked their work. The tools are not proven. The rows are private.
+person and no other vendor's model checked their judgements. A Gemini model reviewed the text and the code once, without the rows
+[E037]. The tools are not proven. The rows are private.
 
 ## Contents
 

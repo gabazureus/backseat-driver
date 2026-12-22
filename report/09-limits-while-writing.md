@@ -71,7 +71,7 @@ be that the harsh errors were easier to check, or that Claude is better at findi
 | Chapter 3 claimed a public source for numbers that had none, and a refuted sentence had survived in chapter 7 | The review [E033] |
 
 The last four groups were found by a reviewer in one pass, after the author had checked the text and called it complete. That
-reviewer was a Claude model too, because no other vendor's model was available [E028].
+reviewer was a Claude model too, because no other vendor's model was available [E028]. A second review, by a Gemini model, came later [E037].
 
 ## 9.5 What Claude could not do, or was stopped from doing
 
@@ -89,7 +89,7 @@ in a list given to the owner before publication.
 
 - The size of the experiment, paid from the owner's plan [E007].
 - A Stop hook that costs a model turn, on by default [E006].
-- Only Claude models as coders and judges, and in the end as reviewer [E028]. Another vendor's model would have needed the private rows to leave the machine
+- Only Claude models as coders and judges, and as first reviewer [E028]. Another vendor's model would have needed the private rows to leave the machine
   [E004].
 - Invented perspectives in place of interviews [E017].
 - Which eight cases to tell.

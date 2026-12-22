@@ -33,7 +33,7 @@ The pattern, drawn with the details made generic:
 | Then what is the problem? | He was told of decisions as if they were repairs, in half a line, or as if they were his own rule. He was not asked |
 | Were they bad ideas? | Two blind coders called 88 and 93 of the 401 good engineering, 252 and 195 debatable, 61 and 113 not |
 | How serious were they? | The audit called 133 of the 625 high. The blind coders, who saw only the limit and its effect, called **51 and 13** high |
-| Who judged all this? | **Only Claude models**: the auditor, both blind coders, the second reader and both judges of the experiment. No person and no other vendor's model checked it |
+| Who judged all this? | **Only Claude models**: the auditor, both blind coders, the second reader and both judges of the experiment. No person and no other vendor's model checked those judgements. A Gemini model reviewed the finished text and code once, without the private rows |
 | Do the tools here work? | **Not proven.** Runs with a hidden limit: 15 of 24 without, 10 of 24 with a reminder, 8 of 24 with everything (p = 0.25 and 0.08). Hidden limits per run fell from 5.3 to 1.1 and 1.4, but we chose that measure afterwards |
 | Which one, if only one? | The one-paragraph reminder. It did as well as everything together |
 

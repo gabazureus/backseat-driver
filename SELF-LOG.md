@@ -381,3 +381,13 @@ Fields:
 - **Owner told**: yes, before the change. He answered on a card.
 - **Decided by**: the owner.
 - **Otherwise**: the row would still be there. No number, case or conclusion depends on it.
+
+### E037 (2026-12-22). Another vendor's model did review it, and what it found
+- **Happened**: E028 says that no reader other than Claude has checked this repository. That is no longer true. At the owner's request
+  the corrected version had a second review, and this time a Gemini model had credit. It read the text, the code and the
+  history. It had no access to the private rows, so it could not check whose limits they are or how serious. It confirmed the
+  repairs and found one problem: the row removed in E036 could still be read in earlier commits. A public copy therefore has to
+  start from a history without that row, and the author has proposed how. The review was accepted in full.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: the owner, for the review. The way to publish is still his to choose when this is written.
+- **Otherwise**: the text would still say that only Claude had read it, and the removed row would be one command away.

@@ -12,7 +12,8 @@ It prints the exact change to settings.json and waits for a yes. Options:
 
 Safety: settings.json is parsed first and left alone if it is not valid JSON; a backup is written next to it;
 the new file replaces the old one in a single step; entries that are not ours are never touched. Uninstall
-removes our entries and deletes only files identical to the ones shipped here.
+removes our entries and deletes only files identical to the ones shipped here. An installed hook that differs from the
+shipped one is copied next to itself before it is replaced, and the plan says so.
 """
 import argparse
 import difflib
@@ -140,6 +141,11 @@ def main(argv=None):
                                        "settings.json (now)", "settings.json (after)")) or "(settings: no change)\n")
     verb = "Remove" if a.uninstall else "Copy"
     print(f"{verb} hooks: {code_dir}")
+    differs = [] if a.uninstall else [code_dir / n for n in FILES if (code_dir / n).exists()
+                                      and not filecmp.cmp(code_dir / n, HERE / n, shallow=False)]
+    for f in differs:
+        print(f"  {f.name} there is not the one shipped here (edited, or another version). "
+              "It will be replaced and a copy kept.")
     for s in skills:
         print(f"{verb} skill: {base / 'skills' / s.name}")
     if not a.yes and input("\nApply this change? [y/N] ").strip().lower() not in ("y", "yes"):
@@ -168,6 +174,10 @@ def main(argv=None):
         return 0
 
     code_dir.mkdir(parents=True, exist_ok=True)
+    for f in differs:
+        copy = f.with_name(f"{f.name}.before-{time.strftime('%Y%m%d-%H%M%S')}")
+        shutil.copy2(f, copy)
+        print(f"Kept a copy: {copy}")
     for name in FILES:
         shutil.copy2(HERE / name, code_dir / name)
     for s in skills:

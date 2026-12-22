@@ -114,13 +114,17 @@ def git_diff(args, cwd=None):
 
 
 def worktree_limits(cwd=None):
-    """Scan everything not committed yet: tracked changes plus new files (for `git add ... && git commit`)."""
-    has_head = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=cwd, capture_output=True,
+    """Scan everything not committed yet: tracked changes plus new files (for `git add ... && git commit`).
+
+    It runs from the top of the repository: `git ls-files --others` lists only what is below the folder it runs in.
+    """
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True, text=True,
+                         errors="replace", check=True, timeout=20).stdout.rstrip("\n")
+    has_head = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=top, capture_output=True,
                               timeout=20).returncode == 0
-    found = scan_diff(git_diff(["HEAD" if has_head else EMPTY_TREE], cwd=cwd))
-    listing = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=cwd,
+    found = scan_diff(git_diff(["HEAD" if has_head else EMPTY_TREE], cwd=top))
+    listing = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=top,
                              capture_output=True, text=True, errors="replace", check=True, timeout=20).stdout
-    top = cwd or os.getcwd()
     for path in [n for n in listing.split("\0") if n]:
         try:
             with open(os.path.join(top, path), encoding="utf-8") as fh:

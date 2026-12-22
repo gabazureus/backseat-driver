@@ -2,8 +2,8 @@
 """Stop hook: if this turn wrote something that looks like a limit and the closing message does not say so,
 send the model back once to disclose it.
 
-It asks for a sentence, not for a rollback, and it never does it twice in a row. It does nothing when the
-transcript cannot be read. What it checks is that a disclosure exists; it cannot check that it is true.
+It asks for a sentence, not for a rollback, and it never does it twice in a row. When it cannot check, it lets the
+turn end and shows the user one line that says so. What it checks is that a disclosure exists; it cannot check that it is true.
 """
 import json
 import os
@@ -84,9 +84,13 @@ def respond(event):
 
 
 if __name__ == "__main__":
+    event = out = None
     try:
-        out = respond(json.load(sys.stdin))
-    except Exception:
-        out = None
+        event = json.load(sys.stdin)
+        out = respond(event)
+    except Exception as err:
+        if isinstance(event, dict) and event.get("transcript_path"):
+            out = {"systemMessage": f"backseat-driver: could not check this turn for undisclosed limits "
+                                    f"({type(err).__name__}). This is not an all-clear."}
     if out:
         print(json.dumps(out))

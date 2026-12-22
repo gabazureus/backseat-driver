@@ -13,7 +13,8 @@ aggregates) and `experiments/analyze.py` (public input). A number that does not 
 ## Code
 
 - Python standard library only. Python 3.9 or later.
-- Hooks must fail open and must not hide a failure. If a check could not run, the hook says so.
+- Hooks must fail open and must not hide a failure. If a check could not run, the hook says so. The one exception is input it cannot
+  read at all: then it stays silent.
 - A hook in this repository does not approve permissions, does not disable safety behaviour, and does not send data
   anywhere.
 - A new pattern in `limit_scan.py` comes with one line that must match and one ordinary line that must not.

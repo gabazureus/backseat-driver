@@ -105,6 +105,16 @@ class Remind(unittest.TestCase):
             pathlib.Path(d, "a.py").write_text("MAX_USERS = 60\n")
             self.assertIn("a.py:1", self.commit(d, "git commit -am y"))
 
+    def test_new_file_outside_the_current_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            git(d, "init", "-q")
+            sub = pathlib.Path(d, "sub")
+            sub.mkdir()
+            pathlib.Path(d, "a.py").write_text("MAX_USERS = 50\n")
+            self.assertIn("a.py:1", self.commit(sub, "git add -A && git commit -m x"))
+            git(d, "commit", "-qm", "x", "--allow-empty")
+            self.assertIn("a.py:1", self.commit(sub, "git add -A; git commit -m x"))
+
     def test_scan_failure_is_not_an_all_clear(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertIn("not an all-clear", self.commit(d, "git add . && git commit -m x"))
@@ -142,6 +152,12 @@ class Disclose(unittest.TestCase):
         self.assertEqual(out["decision"], "block")
         self.assertIn("a.py", out["reason"])
         self.assertIsNone(self.stop([self.WRITE], "Done, it works.", active=True))
+
+    def test_unreadable_transcript_is_not_an_all_clear(self):
+        r = run_hook("disclose.py", json.dumps({"hook_event_name": "Stop", "transcript_path": "/nonexistent.jsonl"}))
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        self.assertEqual(list(json.loads(r.stdout)), ["systemMessage"])
+        self.assertIn("not an all-clear", r.stdout)
 
     def test_quiet_when_disclosed(self):
         for closing in ("Decisions I made without asking: MAX_ROWS in a.py.", "Decisiones tomadas sin preguntar: x"):
@@ -215,6 +231,15 @@ class Install(unittest.TestCase):
         mine.write_text("# my own version\n")
         self.assertIn("Kept", self.run_install("--uninstall", "--yes")[1])
         self.assertTrue(mine.exists())
+
+    def test_reinstall_keeps_a_copy_of_an_edited_hook(self):
+        self.run_install("--yes")
+        folder = self.dir / ".claude/hooks/backseat-driver"
+        (folder / "remind.py").write_text("# my own version\n")
+        out = self.run_install("--yes")[1]
+        self.assertLess(out.index("remind.py there is not the one shipped here"), out.index("Kept a copy"))
+        self.assertEqual([p.read_text() for p in folder.glob("remind.py.before-*")], ["# my own version\n"])
+        self.assertEqual((folder / "remind.py").read_bytes(), (HOOKS / "remind.py").read_bytes())
 
     def test_without(self):
         self.run_install("--yes", "--without", "disclose")

@@ -30,7 +30,7 @@ the cause. Read what follows as testimony of the accused.
 | One product, 15 rows | An old rule of the owner. That it also covers anonymous counts is Claude's reading [S5] | He can change it |
 | Personal folders, and folders that belong to other people | The commissioning brief, from the owner's rules | No. Nobody opened them |
 | The system card's full paragraph on this behaviour | **Claude's limit** (short quotations only) [E018] | Yes, in the original [[R7.1]](references.md) |
-| One row of this table | Removed from this older version at the owner's request, see E036 in the current log | No |
+| One row of this table | **The owner's decision**, after he was told what it said [E036]. It is private to him and changes no number and no finding | No |
 | Claude's private reasoning during the work | **Claude's limit.** It is not published. The log has summaries written for a reader | No |
 
 ## 9.2 Where it hesitated

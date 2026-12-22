@@ -374,3 +374,10 @@ Fields:
 - **Owner told**: in the closing report of the work.
 - **Decided by**: an error for the name, `claude-choice` for the masking in old versions.
 - **Otherwise**: his name and his time zone would be one `git log` away.
+
+### E036 (2026-12-22). One row of section 9.1 removed at the owner's request
+- **Happened**: the table of things left out had a row about something private to the owner. The reviewer of the text pointed
+  at it, the owner was asked, and he chose to take it out. The log does not say what the row said, because that would undo his choice.
+- **Owner told**: yes, before the change. He answered on a card.
+- **Decided by**: the owner.
+- **Otherwise**: the row would still be there. No number, case or conclusion depends on it.

@@ -15,15 +15,18 @@
 
 1. **That it is deliberate.** We found no evidence of intent, and the vendor says that it did not set out to produce it. The owner
    believes that it is. Our data is about effects, and cannot settle a question about motives.
-2. **That it is his biggest problem.** It is 2 of 297 messages. Bugs and wrong results come first.
+2. **That it is his biggest problem.** An imposed limit is the complaint in 2 of 297 messages, a cut in scope in 2 more. Bugs and wrong results come first.
 3. **That he was kept in the dark.** The audit said so. A second reading did not support it.
 4. **How common this is for others.** One owner, one vendor.
 5. **That Claude is worse than people.** There is no comparison group.
+6. **That the limits were as serious as the audit said.** It rated 133 of 625 rows high. The two blind coders rated 51 and 13 high.
+7. **That the tools work.** See the next section.
+8. **That anyone but Claude would agree.** Every coder, reader and judge was a Claude model.
 
 ## What the experiment adds
 
 On the test fixed beforehand, neither the reminder nor the full set of tools shows a significant effect (15 of 24 runs with a hidden
-limit, against 10 and 8). Counting limits instead of runs, both cut them sharply, but we chose that count afterwards. No task was
+limit, against 10 and 8; p = 0.25 and 0.08). Counting limits instead of runs, both cut them sharply, but we chose that count afterwards. No task was
 left unfinished because of the tools. A one-paragraph reminder did as well as the whole toolbox. So the honest advice is: use the
 reminder, it is cheap and probably helps, and do not believe that the rest is proven.
 

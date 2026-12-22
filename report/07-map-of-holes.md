@@ -52,8 +52,9 @@ A random sample of 297 of his 5,207 messages (95 percent intervals, Wilson):
 | A complaint, not about Claude | 2 | 0.7% |
 
 **Unasked limits are not what he complains about most.** Bugs and wrong answers are. We can read this in two ways, and the
-data does not choose between them. Either limits matter less than this report suggests; or, as the audit found, he did not know
-about most of them, and nobody complains about what he has not seen. Half of the limit complaints in the keyword set (7 of 14)
+data does not choose between them. Either limits matter less than this report suggests; or he often could not object, because about
+one limit in seven came with no notice at the time and many of the notices read like repairs. The audit went further and said that he did
+not know about most of them. The [second reading](03-results.md) does not support that. Half of the limit complaints in the keyword set (7 of 14)
 come from one morning: the one when he found out.
 
 Also in those messages, seen while coding and not counted systematically: about 17 cases of Claude being too permissive or not

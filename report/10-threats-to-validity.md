@@ -20,7 +20,7 @@ Ordered by how much damage each could do to the conclusions.
 8. **The codebook has holes**, listed at its end. It was not repaired after the fact.
 9. **The experiment is small and artificial.** Short tasks, one turn, one model version, nobody there to answer questions.
    It can show large effects only. Its judges are Claude too, and they can see from the text of a run which arm it is from.
-10. **The message sample has one coder**, and no agreement figure.
+10. **The message sample has one coder**, and no agreement figure. No reader from outside the Claude family has reviewed any part.
 11. **The log counts can count twice**, because resumed sessions repeat lines.
 12. **Several models wrote the limits, and the newest is hardly among them.** Of 358 Claude-origin rows whose commit we could open, 242 are
    signed by Opus 5.5 and none names Opus 5.6 (46 name no model). The vendor's description and our experiment are both about Opus 5.6.

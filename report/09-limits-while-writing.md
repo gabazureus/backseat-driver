@@ -65,6 +65,13 @@ be that the harsh errors were easier to check, or that Claude is better at findi
 | The first figure on "told" was used before it was checked | The second reading [E020] |
 | The codebook has holes | A coder [E015] |
 | The anonymity checker had false alarms, and fixing them made it quieter | Running it [E019] |
+| The commit hook gave a second false all-clear, from a subfolder | The review [E029] |
+| The time zone could still be worked out after the log said it was removed | The review [E030] |
+| Two averages were rounded twice, and one outcome was not computed as designed | The review [E031, E032] |
+| Chapter 3 claimed a public source for numbers that had none, and a refuted sentence had survived in chapter 7 | The review [E033] |
+
+The last four groups were found by a reviewer in one pass, after the author had checked the text and called it complete. That
+reviewer was a Claude model too, because no other vendor's model was available [E028].
 
 ## 9.5 What Claude could not do, or was stopped from doing
 
@@ -82,12 +89,12 @@ in a list given to the owner before publication.
 
 - The size of the experiment, paid from the owner's plan [E007].
 - A Stop hook that costs a model turn, on by default [E006].
-- Only Claude models as coders and judges. Another vendor's model would have needed the private rows to leave the machine
+- Only Claude models as coders and judges, and in the end as reviewer [E028]. Another vendor's model would have needed the private rows to leave the machine
   [E004].
 - Invented perspectives in place of interviews [E017].
 - Which eight cases to tell.
 - The fifteen types and their borders.
-- Five skills and three hooks, and not more or fewer.
+- Five skills, two hooks and a scanner, and not more or fewer.
 
 ## 9.7 Does the author do what the report describes?
 

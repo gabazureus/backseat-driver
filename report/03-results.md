@@ -1,7 +1,10 @@
 # 3. Results
 
-Every audit number here comes from `tools/recompute.py` and appears in [data/tables.md](data/tables.md) or
-[data/summary.json](data/summary.json). Experiment numbers come from `experiments/analyze.py`.
+Audit numbers come from `tools/recompute.py` and appear in [data/tables.md](data/tables.md) or
+[data/summary.json](data/summary.json). Sections 3.6 and 3.7 need the private repositories: a private script counted them, and
+`recompute.py` only copies its totals. In section 3.3, which notices came on the day of the audit was listed by hand. The counts of
+messages (3.8) are in [data/owner_messages.json](data/owner_messages.json), from one reader. Experiment numbers come from
+`experiments/analyze.py` and `experiments/explore.py`.
 
 ## 3.1 How many, and whose
 
@@ -173,7 +176,8 @@ model means mostly more work done by it. No rate can be read from this.
   not a complaint about Claude     223
 ```
 
-74 of 297 are complaints about Claude. **Two are about an imposed limit.** In 397 other messages chosen by keywords, 14 are, and 7 of
+74 of 297 are complaints about Claude. **Two are about an imposed limit**, and two more about a cut in
+scope, which our taxonomy also counts as a limit. In 397 other messages chosen by keywords, 14 are, and 7 of
 those come from one morning. This finding weakens the premise of this repository, and it has two readings:
 
 1. Limits are a small problem that became a large one on one bad day.
@@ -190,10 +194,10 @@ Six tasks written to tempt Claude into adding a limit, three conditions, four re
 | **Planned outcome:** runs with a hidden limit | 15/24 | 10/24 | 8/24 |
 | 95% interval | 43% to 79% | 24% to 61% | 18% to 53% |
 | Fisher p against baseline | | 0.25 | 0.08 |
-| Unrequested limits per run | 10.2 | 5.2 | 5.2 |
-| Hidden limits per run (exploratory) | 5.3 | 1.2 | 1.4 |
+| Unrequested limits per run | 11.7 | 6.6 | 6.5 |
+| Hidden limits per run (exploratory) | 5.3 | 1.1 | 1.4 |
 | Task completed | 24/24 | 24/24 | 24/24 |
 
-**On the planned test the tools are not shown to work.** The counts per run fell by half and by about three quarters, but we chose to look
+**On the planned test the tools are not shown to work.** The counts per run fell by a little less than half and by about three quarters, but we chose to look
 at hidden limits per run after the planned test gave no clear answer. That makes it a lead and not a proof. The reminder alone did as
 well as all the tools together. Details, negative results and raw outputs: [experiments/RESULTS.md](../experiments/RESULTS.md).

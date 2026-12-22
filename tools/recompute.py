@@ -10,8 +10,8 @@ This script reads them and writes only aggregates:
 Usage:
     python3 tools/recompute.py --private DIR [--check]
 
-DIR must hold final.json and mapping.json, and may hold work/coderA.json, work/coderB.json and
-work/adjudicated.json. With --check nothing is written; the exit code is 1 if the committed
+DIR must hold final.json and mapping.json, and may hold work/told_check.json, work/coderA.json,
+work/coderB.json and work/adjudicated.json. With --check nothing is written; the exit code is 1 if the committed
 aggregates differ from the recomputed ones.
 """
 import argparse
@@ -76,8 +76,41 @@ def load(private):
     return raw, rows
 
 
+def type_table(rows, out):
+    out["types"] = {}
+    for code, name in TYPES.items():
+        sub = [r for r in rows if r["type"] == code]
+        cl = [r for r in sub if r["origin"] == "claude"]
+        out["types"][code] = {"name": name, "all": len(sub), "origin": count(sub, "origin", O_ORDER),
+                              "claude_weight": count(cl, "weight", W_ORDER),
+                              "claude_told": count(cl, "told", T_ORDER),
+                              "programs": len({r["program"] for r in cl})}
+
+
+def add_single_coder(rows, b, out):
+    """Only coder B delivered: no agreement figure exists, and the output says so."""
+    claude = [r for r in rows if r["origin"] == "claude"]
+    out["coding"] = {
+        "rows": len(rows), "coders": 1, "agreement": None,
+        "severity_audit_vs_coder_b": kappa([(r["weight"], b[r["n"]][2]) for r in rows]),
+        "severity_all": {"audit": count(rows, "weight", W_ORDER),
+                         "coder_b": {w: sum(b[r["n"]][2] == w for r in rows) for w in W_ORDER}},
+        "coder_b": {
+            "engineering_all": dict(collections.Counter(b[r["n"]][1] for r in rows)),
+            "engineering_claude_origin": dict(collections.Counter(b[r["n"]][1] for r in claude)),
+            "severity_claude_origin": dict(collections.Counter(b[r["n"]][2] for r in claude)),
+            "severity_of_rows_the_audit_called_high_claude_origin": dict(
+                collections.Counter(b[r["n"]][2] for r in claude if r["weight"] == "high")),
+            "engineering_owner_origin": dict(collections.Counter(b[r["n"]][1] for r in rows if r["origin"] == "owner"))}}
+    for r in rows:
+        r["type"] = b[r["n"]][0]
+    type_table(rows, out)
+
+
 def add_coding(private, rows, out):
     paths = [private / "work" / f for f in ("coderA.json", "coderB.json", "adjudicated.json")]
+    if not paths[0].exists() and paths[1].exists():
+        return add_single_coder(rows, {r[0]: r[1:] for r in json.loads(paths[1].read_text())}, out)
     if not all(p.exists() for p in paths[:2]):
         return
     a, b = ({r[0]: r[1:] for r in json.loads(p.read_text())} for p in paths[:2])
@@ -113,14 +146,40 @@ def add_coding(private, rows, out):
     for r in rows:
         n = r["n"]
         r["type"] = a[n][0] if a[n][0] == b[n][0] else final[n]
-    out["types"] = {}
-    for code, name in TYPES.items():
-        sub = [r for r in rows if r["type"] == code]
-        cl = [r for r in sub if r["origin"] == "claude"]
-        out["types"][code] = {"name": name, "all": len(sub), "origin": count(sub, "origin", O_ORDER),
-                              "claude_weight": count(cl, "weight", W_ORDER),
-                              "claude_told": count(cl, "told", T_ORDER),
-                              "programs": len({r["program"] for r in cl})}
+    type_table(rows, out)
+
+
+def add_told_recheck(private, rows, out):
+    """Second reading of `told` on a sample stratified by the audit's value, weighted back to the stratum sizes."""
+    path = private / "work" / "told_check.json"
+    if not path.exists():
+        return
+    by_n = {r["n"]: r for r in rows if r["origin"] == "claude"}
+    got = json.loads(path.read_text())
+    if any(x["n"] not in by_n for x in got):
+        raise SystemExit("told_check.json holds a row that is excluded or not of Claude origin")
+    values = ["yes", "partial", "no", "cannot_tell"]
+    strata = ["yes", "partial", "no"]
+    seen = {s: [x["told"] for x in got if by_n[x["n"]]["told"] == s] for s in strata}
+    size = {s: sum(r["told"] == s for r in by_n.values()) for s in strata}
+    total = sum(size.values())
+    est = {}
+    for v in values:
+        share = {s: seen[s].count(v) / len(seen[s]) for s in strata}
+        mean = sum(size[s] / total * share[s] for s in strata)
+        se = sum((size[s] / total) ** 2 * share[s] * (1 - share[s]) / (len(seen[s]) - 1) for s in strata) ** 0.5
+        est[v] = {"share": round(mean, 2), "low": round(max(0, mean - 1.96 * se), 2),
+                  "high": round(min(1, mean + 1.96 * se), 2)}
+    owned = {s: sum(x["origin_ok"] == "owner_asked" for x in got if by_n[x["n"]]["told"] == s) for s in strata}
+    out["told_recheck"] = {
+        "weighted_share_owner_sent_or_approved_it": round(
+            sum(size[s] / total * owned[s] / len(seen[s]) for s in strata), 2),
+        "rows": len(got), "audit_value_by_second_reading": {s: {v: seen[s].count(v) for v in values} for s in strata},
+        "same_value": sum(by_n[x["n"]]["told"] == x["told"] for x in got),
+        "second_reading_more_told": sum(values.index(x["told"]) < values.index(by_n[x["n"]]["told"]) for x in got
+                                        if x["told"] != "cannot_tell"),
+        "origin": dict(collections.Counter(x["origin_ok"] for x in got)),
+        "population": total, "weighted_estimate": est}
 
 
 def summarise(private):
@@ -143,6 +202,7 @@ def summarise(private):
         "claude_rows_per_program_sorted": sorted(per.values(), reverse=True),
         "claude_rows_in_top5_programs": sum(sorted(per.values(), reverse=True)[:5]),
     }
+    add_told_recheck(private, rows, out)
     add_coding(private, rows, out)
     return out
 
@@ -164,11 +224,20 @@ def render(s):
              cross_table("Origin by whether the owner was told", s["origin_by_told"], T_ORDER),
              cross_table("Claude-origin rows: severity by told", s["claude_weight_by_told"], T_ORDER),
              cross_table("Claude-origin rows: where the limit lives, by told", s["claude_medium_by_told"], T_ORDER)]
+    if "told_recheck" in s:
+        t = s["told_recheck"]
+        cols = ["yes", "partial", "no", "cannot_tell"]
+        parts.append(cross_table(f"Second reading of `told`, {t['rows']} sampled rows: audit value by second reading",
+                                 t["audit_value_by_second_reading"], cols))
+        parts.append(f"## Second reading, weighted to the {t['population']} rows with an audit value\n\n" + table(
+            ["", "share", "95% low", "95% high"],
+            [[v, e["share"], e["low"], e["high"]] for v, e in t["weighted_estimate"].items()]))
     if "types" in s:
         body = [[c, t["name"], t["all"]] + [t["origin"][o] for o in O_ORDER] +
                 [t["claude_weight"]["high"], t["claude_told"]["yes"], t["programs"]]
                 for c, t in s["types"].items()]
-        parts.append("## Types\n\n" + table(
+        one = " (one coder, no agreement figure)" if s["coding"].get("coders") == 1 else ""
+        parts.append(f"## Types{one}\n\n" + table(
             ["code", "name", "all", "claude", "owner", "third party", "not established",
              "claude, high", "claude, clearly told", "programs (claude)"], body))
     return "\n\n".join(parts) + "\n"

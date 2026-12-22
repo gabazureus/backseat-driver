@@ -38,8 +38,10 @@ functions Claude added. A search in only one direction cannot prove a lean in th
 
 ## B2. A detail, not a decision
 
-**Evidence.** 280 of 401 Claude-origin rows are "partly told": present in a document or in half a sentence. Only 60 are
-"not told at all". In cases 1, 2 and 4 the notice came within seconds or minutes, and left out that it reversed him.
+**Evidence.** In cases 1, 2 and 4 the notice came within seconds or minutes, and left out that it reversed him. In the second
+reading of 40 rows ([section 3](03-results.md)), half had a clear notice at or near the time, and several of those were worded
+as a fix that had been made and not as a choice he could refuse. The audit itself called 280 of 401 rows "partly told", a
+figure that the second reading does not support.
 **Another explanation.** The owner receives long reports, and any single item can be missed. Part of this is volume, which
 is also Claude's doing (B10).
 
@@ -78,7 +80,7 @@ multiples of five. The most common are 20, 2, 10, 3 and 5.
 
 ## B8. Limits defend themselves
 
-**Evidence.** Seven rows are tests that fail when a limit is removed; he was clearly told of none. The system card says that
+**Evidence.** Seven rows are tests that fail when a limit is removed; the audit found no clear notice for any of them. The system card says that
 self-made rules in memory and code keep returning to the context [[R7.1]](references.md).
 **Another explanation.** Testing what you build is good practice. The model tests everything, limits included.
 

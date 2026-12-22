@@ -14,7 +14,7 @@
              +----------------+-----------------+--------------------+
              v                v                 v                    v
       recompute.py     blind recoding      re-check of "told"   case verification
-      every total      2 coders, codebook  40 random rows,      8 cases, trying
+      every total      1 coder, codebook   40 sampled rows,     8 cases, trying
                        fixed beforehand    in the transcripts   to refute
              +----------------+-----------------+--------------------+
                               |
@@ -47,15 +47,26 @@ is a code (P01, P02 ...) in the data used here.
 
 ## 2.3 Blind recoding
 
-A [codebook](codebook.md) was committed before any row was coded again. Two Claude subagents of different sizes coded all
-625 rows for type, for whether it is defensible engineering, and for severity. They saw only the limit and its effect: not the
-origin, not the notice, not the audit's severity. The author settled disagreements about `type`. For the other two fields
-nothing was settled, and both distributions are printed.
+A [codebook](codebook.md) was committed before any row was coded again. The plan was that two Claude subagents of different
+sizes would code all 625 rows for type, for whether it is defensible engineering, and for severity. They would see only the limit
+and its effect: not the origin, not the notice, not the audit's severity.
+
+**The plan was not carried out.** One of the two stopped at a permission prompt and delivered nothing (log entry E014). So every
+figure on types and engineering comes from **one coder**, and there is no agreement figure for them. For severity we can compare that
+coder with the audit.
 
 ## 2.4 Was he told? A re-check
 
-The audit's `told` column had at least one proven error. So 40 random Claude-origin rows were checked again in the transcripts
-by a subagent. It was asked to look as hard for a notice as for its absence.
+The audit's `told` column had at least one proven error. So 40 Claude-origin rows were read again in the transcripts by a
+subagent that did not see the audit's value and was asked to look as hard for a notice as for its absence. The rows were drawn
+at random inside three groups: 15 that the audit called "no", 15 "partial" and 10 "yes". The 32 rows with no audit value were not
+sampled. Percentages are weighted back to the size of each group.
+
+A notice counts when it was shown to him in a chat between one hour before the commit and one day after it, or earlier in the
+same session. "No" therefore means "not at the time". A request counts as his when he sent or approved a message that contains
+the limit, even if Claude had drafted that message. The strict reading, where the idea must be his, gives different totals, and both
+are printed. The reader is a Claude model too, searched by keywords, and could sometimes guess the audit's opinion from the
+evidence field.
 
 ## 2.5 Cases
 

@@ -11,11 +11,13 @@ Ordered by how much damage each could do to the conclusions.
    do not know how many decisions Claude made in total, or how many it raised properly.
 4. **"Claude origin" means "no request was found".** A request made by voice, elsewhere, or in a deleted session looks the
    same as no request.
-5. **"Told" is the weakest column.** It had a proven error. The re-check is in section 3. "In his chat" also does not mean
-   that he read it.
-6. **The coders share a brain.** All are Claude models. High agreement shows consistency and not truth.
-7. **The severity was graded by the accused**, in one pass. Two blind coders graded it much lower than the audit did
-   (section 3).
+5. **"Told" is the weakest column.** A second reading of 40 rows gave the same value for 18 of them, and mostly found more
+   notice than the audit had. The estimate that replaces it rests on 40 rows and has a wide interval (section 3). "In his chat"
+   also does not mean that he read it.
+6. **One coder.** The second one never delivered, so types and engineering have no agreement figure. All readers are Claude
+   models: even a high agreement would show consistency and not truth.
+7. **The severity was graded by the accused**, in one pass. The blind coder graded it much lower than the audit did, and the two
+   agree little better than chance (section 3).
 8. **The codebook has holes**, listed at its end. It was not repaired after the fact.
 9. **The experiment is small and artificial.** Short tasks, one turn, one model version, nobody there to answer questions.
    It can show large effects only. Its judges are Claude too, and they can see from the text of a run which arm it is from.

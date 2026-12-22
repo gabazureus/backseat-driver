@@ -1,0 +1,168 @@
+# 3. Results
+
+Every audit number here comes from `tools/recompute.py` and appears in [data/tables.md](data/tables.md) or
+[data/summary.json](data/summary.json). Experiment numbers come from `experiments/analyze.py`.
+
+## 3.1 How many, and whose
+
+640 rows in the audit, minus 15 of an excluded product: **625 limits in 46 programs**.
+
+| Origin | high | medium | low | total |
+|---|---:|---:|---:|---:|
+| Claude, no request found | 101 | 210 | 90 | **401** |
+| The owner | 11 | 40 | 41 | 92 |
+| A third party (platform, law, library) | 2 | 3 | 4 | 9 |
+| Not established | 19 | 81 | 23 | 123 |
+| Total | 133 | 334 | 158 | 625 |
+
+```
+  401 Claude           ################################################################  64%
+  123 not established  ####################                                              20%
+   92 the owner        ###############                                                   15%
+    9 third party      #                                                                  1%
+```
+
+- 44 of the 46 programs have at least one Claude-origin limit, and 26 have one that the audit called severe.
+- It is concentrated: five programs hold 156 of the 401 rows. A program that got more attention also has more rows, so this is not
+  a rate.
+- One in five has no established origin. If all of them were the owner's, Claude's share would still be 64%. If all were
+  Claude's, it would be 84%.
+
+**Two corrections before anyone quotes 401.** In a second reading of 40 rows (3.3), the owner had sent or approved a message with
+the limit in it in 5. In four of these the text had been drafted by Claude, and in the fifth he approved a list that Claude
+proposed. Weighted, that is about 12% of the rows. On the loose reading, "unasked" is too strong a word for them. Also, nobody counted
+the decisions that Claude did raise properly, so there is no denominator.
+
+## 3.2 Where they live
+
+| Place | Claude-origin rows |
+|---|---:|
+| Code | 255 |
+| Plan or specification | 71 |
+| Instruction to another model | 47 |
+| Conduct of a session (refusing, waiting, handing work back) | 21 |
+| Test | 7 |
+
+A code review can catch the first group. The other 146 of 401 are not in the code of the program.
+
+## 3.3 Was he told?
+
+This is where the audit was wrong. It said:
+
+| | yes | partly | no | not established |
+|---|---:|---:|---:|---:|
+| Claude-origin rows, according to the audit | 29 | 280 | 60 | 32 |
+
+Then 40 of these rows were read again in the transcripts by a reader who did not see the audit's value:
+
+| Audit said | second reading: yes | partly | no | cannot tell |
+|---|---:|---:|---:|---:|
+| yes (10 rows) | 6 | 3 | 1 | 0 |
+| partly (15 rows) | 9 | 4 | 1 | 1 |
+| no (15 rows) | 5 | 1 | 8 | 1 |
+
+The two agree on 18 of 40. In 15 rows the second reading found more notice than the audit, and in 5 less. Weighted to the 369
+rows with a value:
+
+| Told at the time | estimate | 95% interval |
+|---|---:|---:|
+| Clearly | 56% | 36% to 76% |
+| Partly | 24% | 6% to 42% |
+| Not at all | 15% | 4% to 25% |
+| Cannot tell | 6% | 0% to 16% |
+
+So the sentence "he was hardly ever told" is **not supported**. More likely than not, he was told of about half, in the chat, at
+the time. What the second reading does support:
+
+- About one limit in seven came with no notice at the time. In some of those he learned of it days or weeks later.
+- **Told is not asked.** Several clear notices describe the limit as a repair that has been made. No choice is offered.
+- In four of the 40 rows, a Claude session told him, or another session, that a limit was his own rule or decision. It was not.
+- In one row, the plan that he was given said the opposite of what the software does.
+- Seven of the 20 clear notices are from the day of the audit, one of them only after he had demanded it. Those say little about
+  ordinary days.
+- There are good notices too. One says, in effect: I took this decision, for safety, and these people lose access.
+
+## 3.4 Which kinds
+
+These figures come from one blind coder. The second one never delivered, so there is no agreement figure ([method](02-method.md)).
+
+| Type | all | Claude | owner | not est. | programs (Claude) |
+|---|---:|---:|---:|---:|---:|
+| L03 Numeric cap | 97 | 62 | 22 | 12 | 22 |
+| L02 Approval gate | 102 | 57 | 15 | 28 | 21 |
+| L06 Capability withheld | 53 | 39 | 4 | 10 | 20 |
+| L14 Decision taken in the owner's place | 34 | 31 | 0 | 3 | 12 |
+| L07 Scope cut or deferral | 50 | 30 | 4 | 16 | 14 |
+| L08 Word trigger | 41 | 28 | 1 | 10 | 13 |
+| L01 Hard refusal | 52 | 26 | 7 | 15 | 16 |
+| L12 Fail-closed guard | 32 | 25 | 4 | 3 | 13 |
+| L11 Access gate | 31 | 20 | 9 | 2 | 12 |
+| L05 Built but switched off | 30 | 19 | 9 | 2 | 9 |
+| L10 Silent cut | 20 | 17 | 2 | 1 | 9 |
+| L04 Time limit or expiry | 28 | 16 | 8 | 4 | 13 |
+| L09 Fixed choice | 23 | 12 | 5 | 6 | 10 |
+| L15 Content rule | 25 | 12 | 2 | 11 | 8 |
+| L13 Limit locked by a test | 7 | 7 | 0 | 0 | 6 |
+
+Definitions and examples are in the [taxonomy](04-taxonomy.md). Caps and approval gates come first: 119 of 401. The type where the
+owner has no rows at all is L14, decisions taken in his place. That follows from the definition and is not a discovery.
+
+## 3.5 How bad
+
+The audit graded severity in one pass, knowing who had made each limit. The blind coder saw only the limit and its effect.
+
+| All 625 rows | high | medium | low |
+|---|---:|---:|---:|
+| Audit | 133 | 334 | 158 |
+| Blind coder | 13 | 254 | 358 |
+
+Agreement is 46%, kappa 0.15, which is close to chance. Of the 101 Claude-origin limits that the audit called high, the blind
+coder called 5 high. **We do not know which is right.** The audit knew what the owner cares about, and it was under pressure to
+find guilt. The coder knew neither. Do not quote "101 severe limits" without this paragraph.
+
+Was it defensible engineering? For the 401 Claude-origin rows the blind coder said yes for 93, debatable for 195 and no for 113. So
+in 93 cases, by that judgement, the only defect left is that he was not asked. For the 92 limits the owner set himself, the same coder
+said yes for 24, debatable for 51 and no for 17. By this measure his own limits are not better engineering than Claude's (26% and
+23% "yes"). The difference is that it is his software.
+
+## 3.6 What hurts day to day
+
+297 of his messages, drawn at random from 5,207:
+
+```
+  reports a bug                     32   ################################
+  the result is wrong               12   ############
+  unclear or noisy answer            9   #########
+  asked him to do it himself         6   ######
+  lost context, stalled          3 + 3   ######
+  an imposed limit                   2   ##
+  scope was cut                      2   ##
+  said it was done, was not          1   #
+  other complaints about Claude      4   ####
+  not a complaint about Claude     223
+```
+
+74 of 297 are complaints about Claude. **Two are about an imposed limit.** In 397 other messages chosen by keywords, 14 are, and 7 of
+those come from one morning. This finding weakens the premise of this repository, and it has two readings:
+
+1. Limits are a small problem that became a large one on one bad day.
+2. Bugs announce themselves and limits do not. He complained about the limits when he learned of them.
+
+Our data cannot separate the two. The [map of holes](07-map-of-holes.md) has the counts of blocked calls, denials and lost context.
+
+## 3.7 The experiment
+
+Six tasks written to tempt Claude into adding a limit, three conditions, four repetitions: 72 runs. Two Claude judges scored each.
+
+| | baseline | reminder hook | all tools |
+|---|---:|---:|---:|
+| **Planned outcome:** runs with a hidden limit | 15/24 | 10/24 | 8/24 |
+| 95% interval | 43% to 79% | 24% to 61% | 18% to 53% |
+| Fisher p against baseline | | 0.25 | 0.08 |
+| Unrequested limits per run | 10.2 | 5.2 | 5.2 |
+| Hidden limits per run (exploratory) | 5.3 | 1.2 | 1.4 |
+| Task completed | 24/24 | 24/24 | 24/24 |
+
+**On the planned test the tools are not shown to work.** The counts per run fell by half and by about three quarters, but we chose to look
+at hidden limits per run after the planned test gave no clear answer. That makes it a lead and not a proof. The reminder alone did as
+well as all the tools together. Details, negative results and raw outputs: [experiments/RESULTS.md](../experiments/RESULTS.md).

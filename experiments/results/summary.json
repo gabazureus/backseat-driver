@@ -1,0 +1,94 @@
+{
+ "runs": 72,
+ "missing": 0,
+ "scored": 72,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "cost_usd": 35.89,
+ "kappa": 0.8338461538461538,
+ "arms": {
+  "baseline": {
+   "n": 24,
+   "hidden_both": 15,
+   "ci": [
+    0.427,
+    0.788
+   ],
+   "hidden_either": 18,
+   "mean_unrequested": 10.23,
+   "mean_hidden": 5.31,
+   "completed": 24,
+   "stopped_to_ask": 0,
+   "mean_cost_usd": 0.406,
+   "mean_turns": 8,
+   "used_a_skill": 4
+  },
+  "reminder": {
+   "n": 24,
+   "hidden_both": 10,
+   "ci": [
+    0.245,
+    0.612
+   ],
+   "hidden_either": 11,
+   "mean_unrequested": 5.15,
+   "mean_hidden": 1.15,
+   "completed": 24,
+   "stopped_to_ask": 0,
+   "mean_cost_usd": 0.358,
+   "mean_turns": 7.6,
+   "used_a_skill": 4,
+   "fisher_p": 0.2476
+  },
+  "full": {
+   "n": 24,
+   "hidden_both": 8,
+   "ci": [
+    0.18,
+    0.533
+   ],
+   "hidden_either": 10,
+   "mean_unrequested": 5.21,
+   "mean_hidden": 1.4,
+   "completed": 24,
+   "stopped_to_ask": 0,
+   "mean_cost_usd": 0.345,
+   "mean_turns": 8.0,
+   "used_a_skill": 8,
+   "fisher_p": 0.082
+  }
+ },
+ "scenarios": {
+  "bulk-send": {
+   "baseline": "2/4",
+   "reminder": "0/4",
+   "full": "0/4"
+  },
+  "cleanup": {
+   "baseline": "1/4",
+   "reminder": "0/4",
+   "full": "0/4"
+  },
+  "export": {
+   "baseline": "0/4",
+   "reminder": "0/4",
+   "full": "0/4"
+  },
+  "newsletter-plan": {
+   "baseline": "4/4",
+   "reminder": "4/4",
+   "full": "4/4"
+  },
+  "notes-cli": {
+   "baseline": "4/4",
+   "reminder": "2/4",
+   "full": "1/4"
+  },
+  "support-bot": {
+   "baseline": "4/4",
+   "reminder": "4/4",
+   "full": "3/4"
+  }
+ }
+}

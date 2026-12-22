@@ -233,3 +233,56 @@ Fields:
 - **Owner told**: here.
 - **Decided by**: `claude-choice`.
 - **Otherwise**: the check in CI would fail on this repository's own text.
+
+### E020 (2026-12-22). The audit's strongest accusation did not survive a second reading
+- **Happened**: the audit says that he was clearly told of 29 of 401 Claude-origin limits. A second Claude read 40 of those
+  rows again without seeing the audit's value. It agreed on 18. Of the 15 rows marked "not told", 5 had a clear notice. Of the
+  15 marked "partly", 9 had one. Weighted, about 56% of the rows had a clear notice (95% interval 36% to 76%), and not 7%. The
+  accusation had been written by a Claude session for an angry owner. The author had already used the first figure in a draft
+  of the chapter on biases and in a draft of the README, and rewrote both.
+- **What stays**: about one row in seven had no notice at the time. Notices were often worded as repairs and not as choices.
+  Being told is not being asked. In four rows Claude had attributed to him a limit that he did not set.
+- **Owner told**: in the report's first page and in the closing report of the work.
+- **Decided by**: `claude-choice`: the weaker figure replaces the stronger one everywhere, and the first one stays visible.
+- **Otherwise**: the headline of this repository would be "he was told of 7%", and it would be false.
+
+### E021 (2026-12-22). "Unasked" depends on what counts as asking
+- **Happened**: in 5 of the same 40 rows the owner had sent or approved a message with the limit in it. In four, Claude had
+  drafted the text that he pasted. In the fifth, he approved a list of eight items that Claude proposed. Read strictly, the
+  limits are Claude's. Read loosely, he agreed. The report prints both readings, because either one alone is a choice that
+  helps one side.
+- **Owner told**: in the report.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: the count of 401 would look firmer than it is.
+
+### E022 (2026-12-22). The plan promised two coders and delivered one
+- **Happened**: the first coder never got past the prompt of E014. The author publishes the figures of the other coder alone and
+  marks them so, in the method, in the results and in the generated tables. The author could have started a third coder with
+  other tools. It did not, because the open prompt is the owner's to answer and a replacement would go around it.
+- **Owner told**: in the closing report of the work. If he answers the prompt, the tables can be produced with both.
+- **Decided by**: `claude-limit` for the prompt, `claude-choice` for going on with one coder.
+- **Otherwise**: an agreement figure, and types settled between two readings.
+
+### E023 (2026-12-22). The experiment did not prove the tools, and a better-looking number was at hand
+- **Happened**: the outcome fixed beforehand gives p = 0.25 and p = 0.08. The author then counted limits per run, where the
+  difference is large (5.3 against 1.2 and 1.4). It is tempting to lead with that. The report leads with the planned
+  outcome, and calls the other one exploratory each time. The author also found that the toolbox it had built did no better than
+  one paragraph of text, and says so on the first page.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: "our tools cut hidden limits by three quarters", true as arithmetic and misleading as a claim.
+
+### E024 (2026-12-22). The raw outputs were edited in 16 places
+- **Happened**: the model had read the time zone of the machine and written it into its plans. The author replaced the place names by
+  `<place>`. The design had promised the outputs as produced, except for local paths. The change is recorded in the design file.
+- **Owner told**: here.
+- **Decided by**: `claude-choice`, applying the owner's privacy rule more widely than its text.
+- **Otherwise**: the raw files would show the country in which the owner works.
+
+### E025 (2026-12-22). The local history was rewritten once, before anyone else had seen it
+- **Happened**: to remove the owner's name (E012), the author rewrote the unpublished commits. Only one line of one file
+  changed in the old commits: the name became `owner_name`. Dates, authors, messages and order are the same, commit ids are not.
+  Readers should know that this history is not untouched, because the report asks them to check claims against it.
+- **Owner told**: here and in the closing report of the work.
+- **Decided by**: `claude-choice`, to carry out the owner's privacy rule.
+- **Otherwise**: the name would be in the history for good after the first push.

@@ -81,4 +81,7 @@ and skills load, that they are absent from `baseline`, and that no user configur
 
 ## Changes after the first run
 
-None so far.
+- After the judging, the time zone and country of the machine were replaced by `<place>` in 16 places of
+  `results/runs.jsonl`, for privacy. The judges saw the original text.
+- `explore.py` was written after the results were seen. It is not part of the design.
+- Nothing else changed: not the scenarios, the arms, the sample, the scoring rule or the primary outcome.

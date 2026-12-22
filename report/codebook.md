@@ -92,3 +92,8 @@ None.
 - L05, L07 and L12 overlap for a feature that is built, waits for configuration, and is therefore off.
 - L14 was stretched by one coder to include documents and mere recommendations.
 - `engineering` is hard to judge for approval gates, where the right answer depends on the owner.
+
+## Departure from the procedure
+
+Step 1 was not completed. The second coder stopped at a permission prompt and delivered nothing. Steps 2 and 3 could not be done, except
+for `severity`, where the coder is compared with the audit. The tables use the one coder who finished.

@@ -12,10 +12,10 @@ Status words, used strictly:
 | Measure | Status | What we know | Weakness |
 |---|---|---|---|
 | Written rule in `CLAUDE.md` | Used | The vendor says that it is context and not enforcement [R1.8] | Fades, competes with other rules |
-| Reminder hook on each message, subagent and commit | Used, and tested in `experiments/` | Fires every time. See the experiment for its effect on the model | Firing is certain; obeying is not |
-| Full set: reminder, diff scan, end-of-turn check, skills | Tested in `experiments/` | See the experiment | More model turns; false alarms |
+| Reminder hook on each message, subagent and commit | Used, and tested in `experiments/` | Fires every time. Runs with a hidden limit: 10 of 24, against 15 of 24 without it. **Not significant.** Limits per run fell by half | Firing is certain; obeying is not. The rule itself leaks into plans |
+| Full set: reminder, diff scan, end-of-turn check, skills | Tested in `experiments/` | 8 of 24. **Not significant**, and no better than the reminder alone | False alarms; more to install for no shown gain |
 | Diff scanner (`limit_scan.py`) | Proven here: finds the patterns in its tests | Reads added lines; needs no model | Finds only limits that look like limits. Blind to L06, L07, L14 and most of L15 |
-| Full audit in one day | Used | Found hundreds of rows | Slow, expensive, and its "told" column had errors |
+| Full audit in one day | Used | Found hundreds of rows | Slow, expensive, and its "told" column failed a second reading |
 | Verifying confessions against transcripts | Proven here on eight cases | Two accusations fell, several details changed | Needs the transcripts |
 | Decision cards with gain and loss | Used | In cases 1, 2 and 4 the owner chose something the agent had not planned | Too many cards become noise |
 | Offering cards before the owner had read the report | Failed | He stopped it | Give the document first |

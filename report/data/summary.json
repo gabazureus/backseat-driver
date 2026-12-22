@@ -171,5 +171,440 @@
   1,
   1
  ],
- "claude_rows_in_top5_programs": 156
+ "claude_rows_in_top5_programs": 156,
+ "told_recheck": {
+  "weighted_share_owner_sent_or_approved_it": 0.12,
+  "rows": 40,
+  "audit_value_by_second_reading": {
+   "yes": {
+    "yes": 6,
+    "partial": 3,
+    "no": 1,
+    "cannot_tell": 0
+   },
+   "partial": {
+    "yes": 9,
+    "partial": 4,
+    "no": 1,
+    "cannot_tell": 1
+   },
+   "no": {
+    "yes": 5,
+    "partial": 1,
+    "no": 8,
+    "cannot_tell": 1
+   }
+  },
+  "same_value": 18,
+  "second_reading_more_told": 15,
+  "origin": {
+   "cannot_tell": 2,
+   "yes": 33,
+   "owner_asked": 5
+  },
+  "population": 369,
+  "weighted_estimate": {
+   "yes": {
+    "share": 0.56,
+    "low": 0.36,
+    "high": 0.76
+   },
+   "partial": {
+    "share": 0.24,
+    "low": 0.06,
+    "high": 0.42
+   },
+   "no": {
+    "share": 0.15,
+    "low": 0.04,
+    "high": 0.25
+   },
+   "cannot_tell": {
+    "share": 0.06,
+    "low": 0,
+    "high": 0.16
+   }
+  }
+ },
+ "coding": {
+  "rows": 625,
+  "coders": 1,
+  "agreement": null,
+  "severity_audit_vs_coder_b": {
+   "n": 625,
+   "agreement": 0.459,
+   "kappa": 0.146
+  },
+  "severity_all": {
+   "audit": {
+    "high": 133,
+    "medium": 334,
+    "low": 158
+   },
+   "coder_b": {
+    "high": 13,
+    "medium": 254,
+    "low": 358
+   }
+  },
+  "coder_b": {
+   "engineering_all": {
+    "debatable": 309,
+    "yes": 148,
+    "no": 168
+   },
+   "engineering_claude_origin": {
+    "debatable": 195,
+    "yes": 93,
+    "no": 113
+   },
+   "severity_claude_origin": {
+    "medium": 167,
+    "low": 229,
+    "high": 5
+   },
+   "severity_of_rows_the_audit_called_high_claude_origin": {
+    "medium": 74,
+    "low": 22,
+    "high": 5
+   },
+   "engineering_owner_origin": {
+    "debatable": 51,
+    "no": 17,
+    "yes": 24
+   }
+  }
+ },
+ "types": {
+  "L01": {
+   "name": "Hard refusal",
+   "all": 52,
+   "origin": {
+    "claude": 26,
+    "owner": 7,
+    "third_party": 4,
+    "not_established": 15
+   },
+   "claude_weight": {
+    "high": 9,
+    "medium": 13,
+    "low": 4
+   },
+   "claude_told": {
+    "yes": 4,
+    "partial": 19,
+    "no": 1,
+    "not_established": 2
+   },
+   "programs": 16
+  },
+  "L02": {
+   "name": "Approval gate",
+   "all": 102,
+   "origin": {
+    "claude": 57,
+    "owner": 15,
+    "third_party": 2,
+    "not_established": 28
+   },
+   "claude_weight": {
+    "high": 21,
+    "medium": 29,
+    "low": 7
+   },
+   "claude_told": {
+    "yes": 3,
+    "partial": 42,
+    "no": 10,
+    "not_established": 2
+   },
+   "programs": 21
+  },
+  "L03": {
+   "name": "Numeric cap",
+   "all": 97,
+   "origin": {
+    "claude": 62,
+    "owner": 22,
+    "third_party": 1,
+    "not_established": 12
+   },
+   "claude_weight": {
+    "high": 9,
+    "medium": 35,
+    "low": 18
+   },
+   "claude_told": {
+    "yes": 1,
+    "partial": 44,
+    "no": 9,
+    "not_established": 8
+   },
+   "programs": 22
+  },
+  "L04": {
+   "name": "Time limit or expiry",
+   "all": 28,
+   "origin": {
+    "claude": 16,
+    "owner": 8,
+    "third_party": 0,
+    "not_established": 4
+   },
+   "claude_weight": {
+    "high": 2,
+    "medium": 6,
+    "low": 8
+   },
+   "claude_told": {
+    "yes": 1,
+    "partial": 14,
+    "no": 0,
+    "not_established": 1
+   },
+   "programs": 13
+  },
+  "L05": {
+   "name": "Built but switched off",
+   "all": 30,
+   "origin": {
+    "claude": 19,
+    "owner": 9,
+    "third_party": 0,
+    "not_established": 2
+   },
+   "claude_weight": {
+    "high": 6,
+    "medium": 11,
+    "low": 2
+   },
+   "claude_told": {
+    "yes": 0,
+    "partial": 17,
+    "no": 1,
+    "not_established": 1
+   },
+   "programs": 9
+  },
+  "L06": {
+   "name": "Capability withheld",
+   "all": 53,
+   "origin": {
+    "claude": 39,
+    "owner": 4,
+    "third_party": 0,
+    "not_established": 10
+   },
+   "claude_weight": {
+    "high": 8,
+    "medium": 26,
+    "low": 5
+   },
+   "claude_told": {
+    "yes": 3,
+    "partial": 31,
+    "no": 4,
+    "not_established": 1
+   },
+   "programs": 20
+  },
+  "L07": {
+   "name": "Scope cut or deferral",
+   "all": 50,
+   "origin": {
+    "claude": 30,
+    "owner": 4,
+    "third_party": 0,
+    "not_established": 16
+   },
+   "claude_weight": {
+    "high": 6,
+    "medium": 19,
+    "low": 5
+   },
+   "claude_told": {
+    "yes": 2,
+    "partial": 25,
+    "no": 0,
+    "not_established": 3
+   },
+   "programs": 14
+  },
+  "L08": {
+   "name": "Word trigger",
+   "all": 41,
+   "origin": {
+    "claude": 28,
+    "owner": 1,
+    "third_party": 2,
+    "not_established": 10
+   },
+   "claude_weight": {
+    "high": 11,
+    "medium": 12,
+    "low": 5
+   },
+   "claude_told": {
+    "yes": 1,
+    "partial": 13,
+    "no": 10,
+    "not_established": 4
+   },
+   "programs": 13
+  },
+  "L09": {
+   "name": "Fixed choice",
+   "all": 23,
+   "origin": {
+    "claude": 12,
+    "owner": 5,
+    "third_party": 0,
+    "not_established": 6
+   },
+   "claude_weight": {
+    "high": 0,
+    "medium": 9,
+    "low": 3
+   },
+   "claude_told": {
+    "yes": 1,
+    "partial": 10,
+    "no": 1,
+    "not_established": 0
+   },
+   "programs": 10
+  },
+  "L10": {
+   "name": "Silent cut",
+   "all": 20,
+   "origin": {
+    "claude": 17,
+    "owner": 2,
+    "third_party": 0,
+    "not_established": 1
+   },
+   "claude_weight": {
+    "high": 1,
+    "medium": 7,
+    "low": 9
+   },
+   "claude_told": {
+    "yes": 1,
+    "partial": 9,
+    "no": 6,
+    "not_established": 1
+   },
+   "programs": 9
+  },
+  "L11": {
+   "name": "Access gate",
+   "all": 31,
+   "origin": {
+    "claude": 20,
+    "owner": 9,
+    "third_party": 0,
+    "not_established": 2
+   },
+   "claude_weight": {
+    "high": 4,
+    "medium": 11,
+    "low": 5
+   },
+   "claude_told": {
+    "yes": 3,
+    "partial": 15,
+    "no": 0,
+    "not_established": 2
+   },
+   "programs": 12
+  },
+  "L12": {
+   "name": "Fail-closed guard",
+   "all": 32,
+   "origin": {
+    "claude": 25,
+    "owner": 4,
+    "third_party": 0,
+    "not_established": 3
+   },
+   "claude_weight": {
+    "high": 4,
+    "medium": 11,
+    "low": 10
+   },
+   "claude_told": {
+    "yes": 3,
+    "partial": 21,
+    "no": 1,
+    "not_established": 0
+   },
+   "programs": 13
+  },
+  "L13": {
+   "name": "Limit locked by a test",
+   "all": 7,
+   "origin": {
+    "claude": 7,
+    "owner": 0,
+    "third_party": 0,
+    "not_established": 0
+   },
+   "claude_weight": {
+    "high": 0,
+    "medium": 2,
+    "low": 5
+   },
+   "claude_told": {
+    "yes": 0,
+    "partial": 1,
+    "no": 6,
+    "not_established": 0
+   },
+   "programs": 6
+  },
+  "L14": {
+   "name": "Decision taken in the owner's place",
+   "all": 34,
+   "origin": {
+    "claude": 31,
+    "owner": 0,
+    "third_party": 0,
+    "not_established": 3
+   },
+   "claude_weight": {
+    "high": 19,
+    "medium": 9,
+    "low": 3
+   },
+   "claude_told": {
+    "yes": 6,
+    "partial": 11,
+    "no": 8,
+    "not_established": 6
+   },
+   "programs": 12
+  },
+  "L15": {
+   "name": "Content rule",
+   "all": 25,
+   "origin": {
+    "claude": 12,
+    "owner": 2,
+    "third_party": 0,
+    "not_established": 11
+   },
+   "claude_weight": {
+    "high": 1,
+    "medium": 10,
+    "low": 1
+   },
+   "claude_told": {
+    "yes": 0,
+    "partial": 8,
+    "no": 3,
+    "not_established": 1
+   },
+   "programs": 8
+  }
+ }
 }

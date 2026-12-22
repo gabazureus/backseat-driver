@@ -11,13 +11,16 @@ Usage:
     python3 tools/recompute.py --private DIR [--check]
 
 DIR must hold final.json and mapping.json, and may hold work/told_check.json, work/coderA.json,
-work/coderB.json and work/adjudicated.json. With --check nothing is written; the exit code is 1 if the committed
+work/coderB.json, work/adjudicated.json, work/audit_day_notices.json and work/commit_counts.json. The last two are not
+computed here: one is a hand-made list of rows, the other comes from a private script that reads private repositories.
+Their numbers are copied as they are, under "from_private_scripts". With --check nothing is written; the exit code is 1 if the committed
 aggregates differ from the recomputed ones.
 """
 import argparse
 import collections
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -72,7 +75,7 @@ def load(private):
         program = same.get(r["software"], r["software"])
         rows.append({"n": r["n"], "label": r["software"], "program": mapping["label_to_id"][program],
                      "origin": ORIGIN.get(r["origin"], "owner"), "told": TOLD[r["told"]], "weight": WEIGHT[r["weight"]],
-                     "medium": MEDIUM[r["medium"]], "suggest": SUGGEST[r["suggest"]]})
+                     "medium": MEDIUM[r["medium"]], "suggest": SUGGEST[r["suggest"]], "text": r["text"]})
     return raw, rows
 
 
@@ -103,6 +106,8 @@ def add_coding(private, rows, out):
         "severity_audit_vs_coder_b": kappa([(r["weight"], b[r["n"]][2]) for r in rows]),
         "type_disagreements": sum(a[n][0] != b[n][0] for n in ids),
         "type_disagreements_adjudicated": sum(a[n][0] != b[n][0] and n in final for n in ids),
+        "adjudicated_as_coder_a": sum(a[n][0] != b[n][0] and final.get(n) == a[n][0] for n in ids),
+        "adjudicated_as_coder_b": sum(a[n][0] != b[n][0] and final.get(n) == b[n][0] for n in ids),
     }
     claude = [r for r in rows if r["origin"] == "claude"]
     for name, c in (("coder_a", a), ("coder_b", b)):
@@ -129,6 +134,12 @@ def add_coding(private, rows, out):
         n = r["n"]
         r["type"] = a[n][0] if a[n][0] == b[n][0] else final[n]
     type_table(rows, out)
+    numbers = [int(x) for r in rows if r["type"] == "L03" and r["origin"] == "claude"
+               for x in re.findall(r"(?<![\w.,])\d+(?!\w)", r["text"].replace(".", ""))]
+    numbers = [x for x in numbers if x >= 2]
+    out["claude_numeric_caps_numbers"] = {
+        "numbers_from_2_up": len(numbers), "multiples_of_5": sum(x % 5 == 0 for x in numbers),
+        "most_common": [x for x, _ in collections.Counter(numbers).most_common(5)]}
 
 
 def add_told_recheck(private, rows, out):
@@ -162,6 +173,11 @@ def add_told_recheck(private, rows, out):
                                         if x["told"] != "cannot_tell"),
         "origin": dict(collections.Counter(x["origin_ok"] for x in got)),
         "population": total, "weighted_estimate": est}
+    late = private / "work" / "audit_day_notices.json"
+    if late.exists():
+        listed = set(json.loads(late.read_text())["told_check_rows_told_on_the_audit_day"])
+        out["told_recheck"]["clear_notices_given_on_the_audit_day"] = sum(
+            x["n"] in listed and x["told"] == "yes" for x in got)
 
 
 def summarise(private):
@@ -186,6 +202,9 @@ def summarise(private):
     }
     add_told_recheck(private, rows, out)
     add_coding(private, rows, out)
+    counts = private / "work" / "commit_counts.json"
+    if counts.exists():
+        out["from_private_scripts"] = json.loads(counts.read_text())
     return out
 
 
@@ -221,6 +240,17 @@ def render(s):
         parts.append("## Types\n\n" + table(
             ["code", "name", "all", "claude", "owner", "third party", "not established",
              "claude, high", "claude, clearly told", "programs (claude)"], body))
+    if "from_private_scripts" in s:
+        c = s["from_private_scripts"]
+        recall = dict(c["scanner_recall"])
+        noise = recall.pop("noise")
+        parts.append("## Scanner on the audited commits (private script)\n\n" + table(
+            ["where the limit lives", "caught", "rows located"],
+            [[k, v["caught"], v["located"]] for k, v in recall.items()]) +
+            f"\n\n{noise['flags']} flags on {noise['added_lines']} added lines of {noise['commits']} commits.")
+        parts.append(f"## Signature on the commit of {c['rows_with_a_commit']} Claude-origin rows (private script)\n\n" +
+                     table(["signature", "rows"], c["signature"].items()) +
+                     f"\n\nFrom November or December 2026: {c['rows_from_november_or_december_2026']}.")
     return "\n\n".join(parts) + "\n"
 
 

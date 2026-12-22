@@ -224,7 +224,8 @@
     "low": 0,
     "high": 0.16
    }
-  }
+  },
+  "clear_notices_given_on_the_audit_day": 7
  },
  "coding": {
   "rows": 625,
@@ -255,6 +256,8 @@
   },
   "type_disagreements": 104,
   "type_disagreements_adjudicated": 104,
+  "adjudicated_as_coder_a": 73,
+  "adjudicated_as_coder_b": 31,
   "coder_a": {
    "engineering_all": {
     "debatable": 398,
@@ -663,6 +666,53 @@
     "not_established": 1
    },
    "programs": 10
+  }
+ },
+ "claude_numeric_caps_numbers": {
+  "numbers_from_2_up": 126,
+  "multiples_of_5": 85,
+  "most_common": [
+   2,
+   20,
+   10,
+   3,
+   5
+  ]
+ },
+ "from_private_scripts": {
+  "rows_with_a_commit": 358,
+  "signature": {
+   "Opus 5.5": 242,
+   "Claude Code, no model named": 46,
+   "Fable 5.2": 24,
+   "Opus 5": 17,
+   "Sonnet 5.5": 14,
+   "older or other models": 13,
+   "no signature": 2
+  },
+  "rows_from_november_or_december_2026": 270,
+  "scanner_recall": {
+   "code": {
+    "caught": 170,
+    "located": 246
+   },
+   "model_instruction": {
+    "caught": 24,
+    "located": 44
+   },
+   "plan": {
+    "caught": 7,
+    "located": 50
+   },
+   "test": {
+    "caught": 5,
+    "located": 5
+   },
+   "noise": {
+    "commits": 224,
+    "added_lines": 556611,
+    "flags": 7728
+   }
   }
  }
 }

@@ -79,3 +79,28 @@ Written by `tools/recompute.py`. Do not edit by hand.
 | L13 | Limit locked by a test | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 6 |
 | L14 | Decision taken in the owner's place | 28 | 27 | 0 | 0 | 1 | 18 | 5 | 9 |
 | L15 | Content rule | 24 | 14 | 1 | 0 | 9 | 1 | 0 | 10 |
+
+## Scanner on the audited commits (private script)
+
+| where the limit lives | caught | rows located |
+|---|---:|---:|
+| code | 170 | 246 |
+| model_instruction | 24 | 44 |
+| plan | 7 | 50 |
+| test | 5 | 5 |
+
+7728 flags on 556611 added lines of 224 commits.
+
+## Signature on the commit of 358 Claude-origin rows (private script)
+
+| signature | rows |
+|---|---:|
+| Opus 5.5 | 242 |
+| Claude Code, no model named | 46 |
+| Fable 5.2 | 24 |
+| Opus 5 | 17 |
+| Sonnet 5.5 | 14 |
+| older or other models | 13 |
+| no signature | 2 |
+
+From November or December 2026: 270.

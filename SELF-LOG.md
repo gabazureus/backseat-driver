@@ -201,3 +201,18 @@ Fields:
 - **Owner told**: in the report.
 - **Decided by**: `claude-choice`.
 - **Otherwise**: a codebook changed after seeing the rows would look better and prove less.
+
+### E016 (2026-12-22). A sentence with numbers in it, written from impression
+- **Happened**: the first draft of bias B7 said that caps cluster on certain round values "usually without a recorded
+  reason". The author had not counted either half. Counting confirmed the first half (86 of 123 numbers are multiples of
+  five) with different leading values. The second half was never measured and was deleted.
+- **Owner told**: here.
+- **Decided by**: `claude-choice` (an error, then its correction).
+- **Otherwise**: a plausible invented observation in a report about unreliable self-reports.
+
+### E017 (2026-12-22). Four of the five perspectives are invented
+- **Happened**: the owner asked for all perspectives. Nobody was interviewed. The model, the vendor, the engineer and the
+  sceptic are written by the author from sources and rows. The chapter says so in its first paragraph.
+- **Owner told**: in the chapter and here.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: real interviews, which the author did not propose at the time.

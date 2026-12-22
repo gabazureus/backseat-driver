@@ -1,0 +1,59 @@
+{
+ "note": "Pattern counts over transcript files. A resumed session can repeat lines, so these are upper estimates. Folders under the privacy rules were not opened.",
+ "files": 940,
+ "from": "2026-05-31",
+ "to": "2026-12-22",
+ "events": {
+  "tool_error": {
+   "events": 13409
+  },
+  "context_compaction": {
+   "events": 2981,
+   "sessions": 144
+  },
+  "hook_block": {
+   "events": 1030,
+   "sessions": 191
+  },
+  "auto_mode_denial": {
+   "events": 874,
+   "sessions": 230
+  },
+  "edit_before_read": {
+   "events": 523,
+   "sessions": 62
+  },
+  "api_error_message": {
+   "events": 402,
+   "sessions": 84
+  },
+  "command_timeout": {
+   "events": 383,
+   "sessions": 74
+  },
+  "owner_interrupt": {
+   "events": 251,
+   "sessions": 115
+  },
+  "owner_declined_tool": {
+   "events": 221,
+   "sessions": 72
+  },
+  "permission_denied": {
+   "events": 44,
+   "sessions": 16
+  },
+  "output_too_large": {
+   "events": 16,
+   "sessions": 13
+  },
+  "sandbox_block": {
+   "events": 15,
+   "sessions": 9
+  },
+  "held_message": {
+   "events": 7,
+   "sessions": 5
+  }
+ }
+}

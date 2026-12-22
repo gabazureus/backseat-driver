@@ -1,0 +1,46 @@
+{
+ "note": "Counts of the owner's own messages to Claude, coded by one Claude subagent. No second coder, so no agreement figure. Text is not published.",
+ "population": {
+  "unique_messages": 5207,
+  "from": "2026-05-22",
+  "to": "2026-12-22"
+ },
+ "random_sample": {
+  "n": 297,
+  "counts": {
+   "bug_report": 32,
+   "wrong_result": 12,
+   "unclear_or_noisy": 9,
+   "asked_owner_to_do_it": 6,
+   "ignored_or_lost_context": 3,
+   "stalled": 3,
+   "imposed_limit": 2,
+   "scope_cut": 2,
+   "false_done": 1,
+   "asked_too_much": 0,
+   "other_complaint": 4,
+   "complaint_not_about_claude": 2,
+   "not_a_complaint": 221
+  }
+ },
+ "keyword_set": {
+  "n": 397,
+  "note": "chosen by keywords, so not a measure of how common anything is",
+  "counts": {
+   "bug_report": 67,
+   "wrong_result": 38,
+   "asked_owner_to_do_it": 29,
+   "unclear_or_noisy": 24,
+   "ignored_or_lost_context": 22,
+   "imposed_limit": 14,
+   "scope_cut": 8,
+   "stalled": 8,
+   "false_done": 4,
+   "asked_too_much": 1,
+   "other_complaint": 11,
+   "complaint_not_about_claude": 9,
+   "not_a_complaint": 162
+  },
+  "imposed_limit_from_one_morning": 7
+ }
+}

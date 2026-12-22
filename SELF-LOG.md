@@ -125,3 +125,18 @@ Fields:
 - **Owner told**: in the closing report of the work.
 - **Decided by**: `claude-choice`.
 - **Otherwise**: only the reminder and the commit scan would ship.
+
+### E007 (2026-12-22). The experiment spends the owner's quota, and its size was not his choice
+- **Happened**: the owner asked for a small reproducible test. The author set the size: 72 runs and 144 judge calls on
+  his own Claude plan. The author also set a 20-minute cut-off per run, one retry, and four runs at a time.
+- **Owner told**: in the closing report of the work, with the measured cost.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: a larger sample would detect smaller effects and cost more.
+
+### E008 (2026-12-22). A safety hook of the owner's stopped a command, and it was right to
+- **Happened**: the experiment code deleted and recreated its scratch folders. A hook on the owner's machine forbids
+  permanent deletion and blocked the whole command. The author changed the code to create a new folder each time and
+  delete nothing. Nothing was lost.
+- **Owner told**: here.
+- **Decided by**: `owner` (the hook is his rule).
+- **Otherwise**: the runner would contain a recursive delete that it did not need.

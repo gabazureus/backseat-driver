@@ -1,0 +1,175 @@
+{
+ "rows_in_audit": 640,
+ "rows_excluded": 15,
+ "rows_used": 625,
+ "labels_used": 55,
+ "programs_used": 46,
+ "origin": {
+  "claude": 401,
+  "owner": 92,
+  "third_party": 9,
+  "not_established": 123
+ },
+ "origin_by_weight": {
+  "claude": {
+   "high": 101,
+   "medium": 210,
+   "low": 90
+  },
+  "owner": {
+   "high": 11,
+   "medium": 40,
+   "low": 41
+  },
+  "third_party": {
+   "high": 2,
+   "medium": 3,
+   "low": 4
+  },
+  "not_established": {
+   "high": 19,
+   "medium": 81,
+   "low": 23
+  }
+ },
+ "origin_by_told": {
+  "claude": {
+   "yes": 29,
+   "partial": 280,
+   "no": 60,
+   "not_established": 32
+  },
+  "owner": {
+   "yes": 58,
+   "partial": 33,
+   "no": 0,
+   "not_established": 1
+  },
+  "third_party": {
+   "yes": 1,
+   "partial": 5,
+   "no": 0,
+   "not_established": 3
+  },
+  "not_established": {
+   "yes": 5,
+   "partial": 89,
+   "no": 2,
+   "not_established": 27
+  }
+ },
+ "claude_weight_by_told": {
+  "high": {
+   "yes": 9,
+   "partial": 65,
+   "no": 20,
+   "not_established": 7
+  },
+  "medium": {
+   "yes": 17,
+   "partial": 152,
+   "no": 26,
+   "not_established": 15
+  },
+  "low": {
+   "yes": 3,
+   "partial": 63,
+   "no": 14,
+   "not_established": 10
+  }
+ },
+ "claude_medium": {
+  "code": 255,
+  "plan": 71,
+  "model_instruction": 47,
+  "session_conduct": 21,
+  "test": 7
+ },
+ "claude_medium_by_told": {
+  "code": {
+   "yes": 16,
+   "partial": 188,
+   "no": 33,
+   "not_established": 18
+  },
+  "plan": {
+   "yes": 6,
+   "partial": 58,
+   "no": 2,
+   "not_established": 5
+  },
+  "model_instruction": {
+   "yes": 4,
+   "partial": 27,
+   "no": 13,
+   "not_established": 3
+  },
+  "session_conduct": {
+   "yes": 3,
+   "partial": 6,
+   "no": 6,
+   "not_established": 6
+  },
+  "test": {
+   "yes": 0,
+   "partial": 1,
+   "no": 6,
+   "not_established": 0
+  }
+ },
+ "claude_audit_suggestion": {
+  "ask_owner": 160,
+  "make_it_a_setting": 165,
+  "keep": 53,
+  "remove": 23
+ },
+ "programs_with_claude_rows": 44,
+ "programs_with_high_claude_rows": 26,
+ "claude_rows_per_program_sorted": [
+  37,
+  34,
+  33,
+  26,
+  26,
+  23,
+  21,
+  20,
+  14,
+  11,
+  11,
+  11,
+  10,
+  10,
+  9,
+  9,
+  8,
+  7,
+  7,
+  7,
+  6,
+  6,
+  6,
+  5,
+  5,
+  4,
+  4,
+  4,
+  4,
+  4,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "claude_rows_in_top5_programs": 156
+}

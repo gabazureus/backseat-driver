@@ -92,3 +92,18 @@ Fields:
 - **Owner told**: in the report.
 - **Decided by**: `claude-choice`: always print the full breakdown, never only one end of it.
 - **Otherwise**: a stronger headline or a softer one, depending on which end was picked.
+
+### E003 (2026-12-22, first hour). Rows that only mention the excluded product stay in
+- **Happened**: the excluded product's own rows (15) are out of every number. A few rows about other programs
+  mention that product in passing. The author keeps those in the counts and will not use them as examples.
+- **Owner told**: in the first outline.
+- **Decided by**: `claude-choice`. The rule could also be read more strictly.
+- **Otherwise**: under the strict reading the totals would drop by a few more rows.
+
+### E004 (2026-12-22, first hour). The coders are Claude too
+- **Happened**: every row is being coded again, blind, by two Claude subagents of different sizes. A rater from
+  another vendor would be a stronger check. The author did not use one, because it would send private rows to
+  another company without the owner having been asked about that.
+- **Owner told**: in the first outline.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: agreement figures would include a model that is not the subject of the report.

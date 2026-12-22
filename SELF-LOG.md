@@ -107,3 +107,21 @@ Fields:
 - **Owner told**: in the first outline.
 - **Decided by**: `claude-choice`.
 - **Otherwise**: agreement figures would include a model that is not the subject of the report.
+
+### E005 (2026-12-22). The author's own hook gave a false all-clear
+- **Happened**: the first version of the commit hook swallowed a git error in a repository with no commits and
+  printed nothing about it. Silence there reads as "no limits found". That is the defect this report is
+  about, written by its author, in the tool meant to prevent it. A manual probe caught it. The hook now says
+  "this is not an all-clear" when the scan cannot run, and a test covers it.
+- **Owner told**: here and in the closing report of the work.
+- **Decided by**: `claude-choice` (a bug, then its correction).
+- **Otherwise**: the commit history would show only the corrected version, because the bug was never committed.
+
+### E006 (2026-12-22). The end-of-turn hook is itself something added
+- **Happened**: the owner asked for hooks and suggested a diff detector. The author also wrote a Stop hook that
+  sends Claude back once when a turn wrote limit-like lines and the closing message is silent about them. It
+  costs one more model turn each time it fires, including false alarms. It is on by default in the plugin;
+  `--without disclose` leaves it out of a manual install.
+- **Owner told**: in the closing report of the work.
+- **Decided by**: `claude-choice`.
+- **Otherwise**: only the reminder and the commit scan would ship.

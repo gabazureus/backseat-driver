@@ -1,0 +1,12 @@
+{
+  "name": "backseat-driver",
+  "description": "Hooks and skills that keep decisions with the owner",
+  "owner": {"name": "gabazureus"},
+  "plugins": [
+    {
+      "name": "backseat-driver",
+      "source": "./",
+      "description": "Makes Claude Code ask before it adds a limit you did not request, and disclose the ones it added."
+    }
+  ]
+}

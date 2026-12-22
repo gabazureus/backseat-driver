@@ -1,0 +1,10 @@
+{
+  "name": "backseat-driver",
+  "version": "0.1.0",
+  "description": "Makes Claude Code ask before it adds a limit you did not request, and disclose the ones it added.",
+  "author": {"name": "gabazureus", "url": "https://github.com/gabazureus"},
+  "homepage": "https://github.com/gabazureus/backseat-driver",
+  "repository": "https://github.com/gabazureus/backseat-driver",
+  "license": "MIT",
+  "keywords": ["hooks", "skills", "disclosure", "audit", "human-in-control"]
+}

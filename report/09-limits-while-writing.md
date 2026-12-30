@@ -31,6 +31,7 @@ the cause. Read what follows as testimony of the accused.
 | Personal folders, and folders that belong to other people | The commissioning brief, from the owner's rules | No. Nobody opened them |
 | The system card's full paragraph on this behaviour | **Claude's limit** (short quotations only) [E018] | Yes, in the original [[R7.1]](references.md) |
 | One row of this table | **The owner's decision**, after he was told what it said [E036]. It is private to him and changes no number and no finding | No |
+| What some examples were about, and some details of how the owner runs his work | **The owner's decision** [E038] | No |
 | Claude's private reasoning during the work | **Claude's limit.** It is not published. The log has summaries written for a reader | No |
 
 ## 9.2 Where it hesitated
@@ -66,11 +67,12 @@ be that the harsh errors were easier to check, or that Claude is better at findi
 | The codebook has holes | A coder [E015] |
 | The anonymity checker had false alarms, and fixing them made it quieter | Running it [E019] |
 | The commit hook gave a second false all-clear, from a subfolder | The review [E029] |
+| The scanner skipped files and said that it had found nothing | A check on the day after [E039] |
 | The time zone could still be worked out after the log said it was removed | The review [E030] |
 | Two averages were rounded twice, and one outcome was not computed as designed | The review [E031, E032] |
 | Chapter 3 claimed a public source for numbers that had none, and a refuted sentence had survived in chapter 7 | The review [E033] |
 
-The last four groups were found by a reviewer in one pass, after the author had checked the text and called it complete. That
+The last three rows and the one about the subfolder were found by a reviewer in one pass, after the author had checked the text and called it complete. That
 reviewer was a Claude model too, because no other vendor's model was available [E028]. A second review, by a Gemini model, came later [E037].
 
 ## 9.5 What Claude could not do, or was stopped from doing

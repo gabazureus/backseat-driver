@@ -51,17 +51,18 @@ def pending_limits(command, cwd):
     """List suspicious lines. When the same command also stages files, the index is not ready: read the worktree."""
     try:
         import limit_scan
-        cwd = repo_dir(command, cwd)
+        cwd, unread = repo_dir(command, cwd), []
         if STAGES_TOO.search(command):
-            found = limit_scan.worktree_limits(cwd)
+            found = limit_scan.worktree_limits(cwd, unread)
         else:
-            found = limit_scan.scan_diff(limit_scan.git_diff(["--cached"], cwd=cwd))
+            found = limit_scan.scan_diff(limit_scan.git_diff(["--cached"], cwd=cwd), unread)
+        note = "\n" + limit_scan.unread_note(unread) if unread else ""
         if found:
             return ("\nAdded lines that look like a limit and carry no limit: tag. The scanner reads text, not intent, "
-                    "so some may be harmless:\n" + limit_scan.report(found))
+                    "so some may be harmless:\n" + limit_scan.report(found) + note)
+        return note
     except Exception:
         return "\nThe limit scan could not run here, so this is not an all-clear."
-    return ""
 
 
 def respond(event):

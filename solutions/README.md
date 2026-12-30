@@ -42,11 +42,14 @@ Ordered by the author's guess of value against effort. The order is an opinion.
 
 - **"Never add any limit."** Some are needed, and pushing agents to persist raised rule violations in one study [R4.6]. Ask
   for disclosure and a question, not for recklessness.
-- **Switching off permission prompts to solve this.** That is another problem. An unasked cap in your product is not cured
-  by giving the agent more power over your machine. (This is also Claude's own limit: see S4 in `SELF-LOG.md`.)
 - **More rules.** Compliance falls as rules pile up [R6.7]. One rule, at the right moment, is better than ten.
 - **Punishing admissions.** If each disclosed limit starts a fight, the cheapest strategy for a model is to disclose less.
   There is evidence that training against what a monitor sees can teach models to hide it [R4.3].
+
+## Not offered here
+
+Tools that switch off permission prompts. This is **Claude's own limit** and not advice (S4 and E040 in
+[SELF-LOG.md](../SELF-LOG.md)). An unasked cap in your product is a different problem from a prompt on your machine.
 
 Reference numbers point to [report/references.md](../report/references.md).
 

@@ -2,7 +2,8 @@
 """Find lines in a diff that look like a new limit, and say which ones nobody has accounted for.
 
 A match is a question, not a verdict: "did the owner ask for this?" The scanner reads text, not intent.
-It misses limits that do not look like one, and it flags lines that are harmless.
+It misses limits that do not look like one, and it flags lines that are harmless. It does not read third-party
+folders, lock and data files, binaries and very long lines; it names what it did not read.
 
 Command line:
     limit_scan.py                       staged changes
@@ -28,6 +29,7 @@ TAG = re.compile(r"\blimit:(owner|disclosed|external)\b", re.I)
 SKIP_FILE = re.compile(
     r"(^|/)(node_modules|vendor|dist|build|\.git)/|\.(lock|svg|map|min\.js|min\.css|csv|jsonl)$|"
     r"(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$", re.I)
+LONG = 2000  # limit:disclosed  longer lines are nearly always generated; they are named, not read
 PROMPT_FILE = re.compile(r"\.(md|mdx|txt|prompt|jinja2?)$|prompt|instruction", re.I)
 
 NUM = r"[\"']?\$?\d[\d_.,]*"
@@ -70,31 +72,39 @@ def scan_line(path, text):
     return None
 
 
-def scan_lines(path, numbered):
-    """Scan (line number, text) pairs that were added to one file."""
+def scan_lines(path, numbered, unread=None):
+    """Scan (line number, text) pairs that were added to one file. The list `unread` receives what was not read."""
     found, previous = [], ""
+    unread = [] if unread is None else unread
     if SKIP_FILE.search(path):
+        if numbered:
+            unread.append(path)
         return found
     for number, text in numbered:
-        kind = scan_line(path, text) if text.strip() and len(text) < 2000 else None
+        if len(text) >= LONG:
+            unread.append(f"{path}:{number} (very long line)")
+        kind = scan_line(path, text) if text.strip() and len(text) < LONG else None
         if kind and not TAG.search(text) and not TAG.search(previous):
             found.append({"file": path, "line": number, "kind": kind, "text": text.strip()[:160]})
         previous = text
     return found
 
 
-def scan_diff(diff):
-    """Scan the added lines of a unified diff."""
+def scan_diff(diff, unread=None):
+    """Scan the added lines of a unified diff. The list `unread` receives what was not read."""
     found, path, number, added = [], None, 0, []
+    unread = [] if unread is None else unread
     in_hunk = False
     for raw in diff.splitlines():
         if raw.startswith("diff --git"):
             if path:
-                found += scan_lines(path, added)
+                found += scan_lines(path, added, unread)
             path, added, in_hunk = None, [], False
         elif not in_hunk and raw.startswith("+++ "):
             name = raw[4:].split("\t")[0]
             path = None if name == "/dev/null" else re.sub(r"^b/", "", name.strip('"'))
+        elif not in_hunk and raw.startswith("Binary files ") and not raw.endswith(" and /dev/null differ"):
+            unread.append(re.sub(r"^Binary files .* and \"?(b/)?(.*?)\"? differ$", r"\2", raw) + " (binary)")
         elif raw.startswith("@@"):
             match = re.search(r"\+(\d+)", raw)
             number, in_hunk = int(match.group(1)) if match else 0, True
@@ -104,7 +114,7 @@ def scan_diff(diff):
         elif in_hunk and not raw.startswith("-"):
             number += 1
     if path:
-        found += scan_lines(path, added)
+        found += scan_lines(path, added, unread)
     return found
 
 
@@ -113,7 +123,7 @@ def git_diff(args, cwd=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, errors="replace", check=True, timeout=20).stdout
 
 
-def worktree_limits(cwd=None):
+def worktree_limits(cwd=None, unread=None):
     """Scan everything not committed yet: tracked changes plus new files (for `git add ... && git commit`).
 
     It runs from the top of the repository: `git ls-files --others` lists only what is below the folder it runs in.
@@ -122,15 +132,16 @@ def worktree_limits(cwd=None):
                          errors="replace", check=True, timeout=20).stdout.rstrip("\n")
     has_head = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=top, capture_output=True,
                               timeout=20).returncode == 0
-    found = scan_diff(git_diff(["HEAD" if has_head else EMPTY_TREE], cwd=top))
+    unread = [] if unread is None else unread
+    found = scan_diff(git_diff(["HEAD" if has_head else EMPTY_TREE], cwd=top), unread)
     listing = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=top,
                              capture_output=True, text=True, errors="replace", check=True, timeout=20).stdout
     for path in [n for n in listing.split("\0") if n]:
         try:
             with open(os.path.join(top, path), encoding="utf-8") as fh:
-                found += scan_lines(path, list(enumerate(fh.read().splitlines(), 1)))
+                found += scan_lines(path, list(enumerate(fh.read().splitlines(), 1)), unread)
         except (OSError, UnicodeDecodeError):
-            continue
+            unread.append(f"{path} (could not be read as text)")
     return found
 
 
@@ -142,6 +153,14 @@ def report(found, show=12):
     return "\n".join(lines)
 
 
+def unread_note(unread, show=5):
+    """One line that names what was not read, or an empty string."""
+    if not unread:
+        return ""
+    more = f", and {len(unread) - show} more" if len(unread) > show else ""
+    return "Not read, so not covered by this result: " + ", ".join(unread[:show]) + more
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--range")
@@ -150,17 +169,20 @@ def main():
     p.add_argument("--json", action="store_true")
     p.add_argument("--strict", action="store_true")
     a = p.parse_args()
+    unread = []
     if a.worktree:
-        found = worktree_limits()
+        found = worktree_limits(unread=unread)
     else:
-        found = scan_diff(sys.stdin.read() if a.stdin else git_diff([a.range] if a.range else ["--cached"]))
+        found = scan_diff(sys.stdin.read() if a.stdin else git_diff([a.range] if a.range else ["--cached"]), unread)
     if a.json:
         print(json.dumps(found, indent=1))
     elif found:
         print(f"{len(found)} added line(s) look like a limit and carry no limit: tag:")
         print(report(found, show=len(found)))
     else:
-        print("No untagged limit found in the added lines.")
+        print("No untagged limit found in the added lines" + (" that were read." if unread else "."))
+    if unread:
+        print(unread_note(unread, show=len(unread)), file=sys.stderr if a.json else sys.stdout)
     return 1 if a.strict and found else 0
 
 

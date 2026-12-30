@@ -76,6 +76,31 @@ class Scan(unittest.TestCase):
         self.assertEqual(subprocess.run(cmd, input=diff, capture_output=True, text=True).returncode, 0)
         self.assertEqual(subprocess.run(cmd + ["--strict"], input=diff, capture_output=True, text=True).returncode, 1)
 
+    def test_says_what_it_did_not_read(self):
+        cmd = [sys.executable, str(HOOKS / "limit_scan.py")]
+        with tempfile.TemporaryDirectory() as d:
+            git(d, "init", "-q")
+            pathlib.Path(d, "vendor").mkdir()
+            pathlib.Path(d, "vendor", "a.py").write_text("MAX_USERS = 50\n")
+            pathlib.Path(d, "long.py").write_text("x = 1  # " + "y" * 3000 + "\n")
+            pathlib.Path(d, "raw.bin").write_bytes(b"\x00\xff\xfe")
+            worktree = subprocess.run(cmd + ["--worktree"], cwd=d, capture_output=True, text=True).stdout
+            git(d, "add", ".")
+            staged = subprocess.run(cmd, cwd=d, capture_output=True, text=True).stdout
+            as_json = subprocess.run(cmd + ["--json"], cwd=d, capture_output=True, text=True)
+            hook = remind.pending_limits("git commit -m x", d)
+        for out in (worktree, staged):
+            for text in ("lines that were read.", "Not read", "vendor/a.py", "long.py:1", "raw.bin"):
+                self.assertIn(text, out)
+        self.assertIn("vendor/a.py", hook)
+        self.assertEqual(json.loads(as_json.stdout), [])
+        self.assertIn("vendor/a.py", as_json.stderr)
+
+    def test_no_note_when_everything_was_read(self):
+        diff = "diff --git a/a.py b/a.py\n--- a/a.py\n+++ b/a.py\n@@ -0,0 +1 @@\n+x = 1\n"
+        unread = []
+        self.assertEqual((limit_scan.scan_diff(diff, unread), unread), ([], []))
+
 
 class Remind(unittest.TestCase):
     def test_rule_on_prompt_and_subagent(self):

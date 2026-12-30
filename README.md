@@ -80,7 +80,8 @@ You need Python 3.9 or later and git. There are no other dependencies, and nothi
 
 The hooks do not block any action, do not approve permissions and do not switch off any safety behaviour. The Stop hook can send
 Claude back once, to add the missing sentence. If a hook fails, your work goes on. If a check could not run, the hook says so; a
-hook that receives no readable input at all stays silent.
+hook that receives no readable input at all stays silent. The scanner does not read third-party folders, lock and data files, binaries
+and very long lines, and it names what it did not read. The end-of-turn check uses the same rules and does not name them.
 
 ## What is in here
 

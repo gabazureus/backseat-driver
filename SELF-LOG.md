@@ -391,3 +391,39 @@ Fields:
 - **Owner told**: in the closing report of the work.
 - **Decided by**: the owner, for the review. The way to publish is still his to choose when this is written.
 - **Otherwise**: the text would still say that only Claude had read it, and the removed row would be one command away.
+
+### E038 (2026-12-30). Examples made more general before publication, in all versions
+- **Happened**: the owner asked for a last review and said that the text must not reveal his strategies. Claude replaced 27
+  passages that could point to what he builds or how he runs his work by neutral ones, and did the same in every older version of
+  those files. The row of E036 was removed from the older versions too. The commit ids changed again; dates, authors and order did not.
+- **Not changed**: no number, no finding, no type of limit, no result of the experiment.
+- **Owner told**: yes, before publication.
+- **Decided by**: `owner` for the rule, `claude-choice` for which passages fall under it.
+- **Otherwise**: a patient reader could have guessed some of his products from the examples.
+
+### E039 (2026-12-30). A third false all-clear, in the scanner
+- **Happened**: `limit_scan.py` skips third-party folders, lock and data files, lines of 2,000 characters or more and files that it
+  cannot read. It said "no untagged limit found" without a word about them. A check on 2026-12-23 found this. It is E005 and E029
+  again. The scanner and the commit check now name what they did not read, and a test covers it.
+- **Still open**: the end-of-turn check uses the same rules and does not name what it skipped. The README says so.
+- **The experiment** ran with the version before this repair.
+- **Owner told**: yes, on 2026-12-23 and again before publication.
+- **Decided by**: an error, not a choice. The skipping itself is `claude-choice`.
+- **Otherwise**: users would trust an empty list that left files out.
+
+### E040 (2026-12-30). A limit of Claude's had been written as advice
+- **Happened**: `solutions/README.md` listed "switching off permission prompts" under "what we advise against", with Claude's own
+  limit only in brackets. That is type L14, in this repository. It is now a separate section that says whose limit it is.
+- **Owner told**: yes, on 2026-12-23 and again before publication.
+- **Decided by**: `claude-limit` for not offering such tools, an error for the wording.
+- **Otherwise**: readers would take a limit of the author for a finding of the study.
+
+### E041 (2026-12-30). Three more points made neutral, in all versions
+- **Happened**: a second reading before publication, by another Claude agent, found nothing that had to stop it and named points
+  that said more than they needed to. Case 2 now says "item" and no longer says what kind of thing was approved. The drawing in the
+  README is labelled as generic. Field names of the private audit file, a currency sign and test words in the raw outputs of
+  three runs no longer show the owner's language. The older versions were changed in the same way, so the commit ids changed.
+- **Not changed**: no number, no finding, no conclusion, no result of the experiment.
+- **Owner told**: yes, before the change. He answered on a card.
+- **Decided by**: the owner for the three points, `claude-choice` for the exact words.
+- **Otherwise**: a reader could have worked out more about the owner's tools and country than the study needs.

@@ -2,7 +2,8 @@
 
 Definitions and precedence rules are in [codebook.md](codebook.md). The number of rows of each type is in
 [data/tables.md](data/tables.md), written by a script. Every example comes from an audited row and is paraphrased so
-that it does not point at a product. Each diagram reads top to bottom: what was wanted, then what happens.
+that it does not point at a product. Some were made more general at the owner's request before publication [E038]: the kind
+of limit and its effect are the same, the subject is not. Each diagram reads top to bottom: what was wanted, then what happens.
 
 A type is a shape, not a verdict. Each entry says when the same shape is the right thing to build.
 
